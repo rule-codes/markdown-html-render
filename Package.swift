@@ -22,7 +22,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/css-html-layout-render", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-markdown.git", from: "0.4.0"),
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
-        .package(url: "https://github.com/rule-codes/renderer-document", branch: "main"),
+        .package(url: "https://github.com/rule-codes/renderer", branch: "main", traits: ["Byte"]),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
 
     ],
@@ -42,7 +42,7 @@ let package = Package(
                 .product(name: "CSS HTML Layout Rendering", package: "css-html-layout-render"),
                 .target(name: "SwiftMarkdown"),
                 .product(name: "Ownership", package: "ownership"),
-                .product(name: "Renderer Document", package: "renderer-document"),
+                .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
