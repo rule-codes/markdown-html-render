@@ -32,7 +32,7 @@ extension Markdown.Rendering.CodeBlock {
 
 extension Markdown.Rendering.CodeBlock {
     private static let preFrame = Markdown.Rendering.Frame {
-        HTML.PreformattedText.Element {
+        WHATWG.HTML.PreformattedText.Element {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css

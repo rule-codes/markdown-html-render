@@ -363,7 +363,7 @@ extension Markdown.Rendering.Converter {
         }
         self = mutableSelf
 
-        let childrenView = HTML.AnyView { Markdown.Rendering.Replay(actions: childActions) }
+        let childrenView = WHATWG.HTML.AnyView { Markdown.Rendering.Replay(actions: childActions) }
 
         let directive = Markdown.Configuration.Directives.Directive(
             name: blockDirective.name,

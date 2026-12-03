@@ -4,7 +4,7 @@
     @testable import Markdown_HTML_Rendering
 
     #Preview("Heading") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "# Hello World"
             }
@@ -12,7 +12,7 @@
     }
 
     #Preview("Paragraph") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "This is a paragraph with some text."
             }
@@ -20,7 +20,7 @@
     }
 
     #Preview("Code Block") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 ```swift
@@ -33,7 +33,7 @@
     }
 
     #Preview("Blockquote") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "> This is a quote"
             }
@@ -41,7 +41,7 @@
     }
 
     #Preview("Link") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "[Link to Example](https://example.com)"
             }
@@ -49,7 +49,7 @@
     }
 
     #Preview("Ordered List") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 1. First item
@@ -61,7 +61,7 @@
     }
 
     #Preview("Unordered List") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 - Apple
@@ -73,7 +73,7 @@
     }
 
     #Preview("Table") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 | Header 1 | Header 2 |
@@ -86,7 +86,7 @@
     }
 
     #Preview("Emphasis") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "*italic* and **bold** and ***both***"
             }
@@ -94,7 +94,7 @@
     }
 
     #Preview("Inline Code") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "Use `print()` to output text"
             }
@@ -102,7 +102,7 @@
     }
 
     #Preview("Image") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 "![Alt text](https://via.placeholder.com/150)"
             }
@@ -110,7 +110,7 @@
     }
 
     #Preview("Thematic Break") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 Before the break
@@ -124,7 +124,7 @@
     }
 
     #Preview("Complex Document") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 # Welcome
@@ -155,7 +155,7 @@
     }
 
     #Preview("Diagnostic Error") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown.Diagnostic(level: .error) {
                 Markdown {
                     "This is an **error** message"
@@ -165,7 +165,7 @@
     }
 
     #Preview("Diagnostic Warning") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown.Diagnostic(level: .warning) {
                 Markdown {
                     "This is a **warning** message"
@@ -175,7 +175,7 @@
     }
 
     #Preview("Timestamp") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown {
                 """
                 # Episode 1

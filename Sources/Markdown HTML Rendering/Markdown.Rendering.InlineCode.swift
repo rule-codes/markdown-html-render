@@ -23,7 +23,7 @@ extension Markdown.Rendering.InlineCode {
 extension Markdown.Rendering.InlineCode {
 
     private static let frame = Markdown.Rendering.Frame {
-        HTML.Code.Element {
+        WHATWG.HTML.Code.Element {
             Markdown.Rendering.Frame.Placeholder()
         }
     }

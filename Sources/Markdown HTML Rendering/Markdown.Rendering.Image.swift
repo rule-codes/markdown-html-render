@@ -33,8 +33,8 @@ extension Markdown.Rendering.Image {
             guard let source = input.source else { return [] }
             return Markdown.Rendering.capture {
                 VStack(alignment: .center) {
-                    HTML.Anchor.Element(href: .init(value: source)) {
-                        HTML.Image.Element(
+                    WHATWG.HTML.Anchor.Element(href: .init(value: source)) {
+                        WHATWG.HTML.Image.Element(
                             src: .init(value: source),
                             alt: .init(value: input.alt ?? "")
                         )

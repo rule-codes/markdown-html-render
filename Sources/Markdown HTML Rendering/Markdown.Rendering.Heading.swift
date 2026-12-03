@@ -37,7 +37,7 @@ extension Markdown.Rendering.Heading {
 extension Markdown.Rendering.Heading {
 
     private static let anchorTemplate: [Renderer.Document.Action] = Markdown.Rendering.capture {
-        HTML.Anchor.Element {}
+        WHATWG.HTML.Anchor.Element {}
             .id("__HEADING_SLUG__")
             .css
             .display(.block)
@@ -48,7 +48,7 @@ extension Markdown.Rendering.Heading {
     }
 
     private static let wrapperFrame = Markdown.Rendering.Frame {
-        HTML.ContentDivision.Element {
+        WHATWG.HTML.ContentDivision.Element {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css
@@ -62,7 +62,7 @@ extension Markdown.Rendering.Heading {
     }
 
     private static let linkIconTemplate: [Renderer.Document.Action] = Markdown.Rendering.capture {
-        HTML.Anchor.Element(href: .init(value: "__HEADING_SLUG__")) {
+        WHATWG.HTML.Anchor.Element(href: .init(value: "__HEADING_SLUG__")) {
             LinkIcon()
         }
         .css

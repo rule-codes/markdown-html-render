@@ -4,7 +4,7 @@ import CSS_Theming
 import HTML_Rendering
 
 extension Markdown.Diagnostic {
-    public struct Inline: HTML.View {
+    public struct Inline: WHATWG.HTML.View {
         public let level: Markdown.Diagnostic.Level
         public let message: String
 
@@ -16,11 +16,11 @@ extension Markdown.Diagnostic {
 }
 
 extension Markdown.Diagnostic.Inline {
-    public var body: some HTML.View {
+    public var body: some WHATWG.HTML.View {
         VStack(alignment: .normal) {
             HStack(spacing: 0.05.rem) {
-                HTML.ContentDivision.Element {
-                    HTML.ContentDivision.Element {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.ContentDivision.Element {
                         level.icon
                     }
                     .css
@@ -42,8 +42,8 @@ extension Markdown.Diagnostic.Inline {
                     Padding.sides(top: .px(4), right: .px(10), bottom: .px(3), left: .px(10))
                 )
 
-                HTML.ContentDivision.Element {
-                    HTML.Text(message)
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Text(message)
                 }
                 .css
                 .backgroundColor(level.backgroundColor)

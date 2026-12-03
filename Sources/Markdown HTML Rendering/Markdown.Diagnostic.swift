@@ -14,13 +14,13 @@ extension Markdown {
 }
 
 extension Markdown.Diagnostic {
-    public func callAsFunction<Message: HTML.View>(
-        @HTML.Builder _ message: () -> Message
-    ) -> some HTML.View {
-        HTML.ContentDivision.Element {
+    public func callAsFunction<Message: WHATWG.HTML.View>(
+        @WHATWG.HTML.Builder _ message: () -> Message
+    ) -> some WHATWG.HTML.View {
+        WHATWG.HTML.ContentDivision.Element {
             HStack(spacing: 0) {
-                HTML.ContentDivision.Element {
-                    HTML.ContentDivision.Element {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.ContentDivision.Element {
                         self.level.icon
                     }
                     .css
@@ -40,7 +40,7 @@ extension Markdown.Diagnostic {
                 .backgroundColor(self.level.backgroundColor)
                 .padding(Padding.sides(top: .px(8), right: .px(8), bottom: .px(7), left: .px(8)))
 
-                HTML.ContentDivision.Element {
+                WHATWG.HTML.ContentDivision.Element {
                     VStack(spacing: 0.5.rem) {
                         message()
                     }

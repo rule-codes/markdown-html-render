@@ -13,7 +13,7 @@ extension Markdown.Rendering {
 
         public let suffix: [Action]
 
-        public init<V: HTML.View>(@HTML.Builder _ content: () -> V) {
+        public init<V: WHATWG.HTML.View>(@WHATWG.HTML.Builder _ content: () -> V) {
             let state = Ownership.Mutable(CaptureState())
             var context = Renderer::Renderer.Document.Context.frameCapturer(into: state)
             context.render(content())
@@ -66,13 +66,13 @@ extension Markdown.Rendering.Frame {
 
 extension Markdown.Rendering.Frame {
 
-    public struct Placeholder: HTML.View, Sendable {
+    public struct Placeholder: WHATWG.HTML.View, Sendable {
         public init() {}
     }
 }
 
 extension Markdown.Rendering.Frame.Placeholder {
-    public var body: some HTML.View { HTML.Empty() }
+    public var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
 
     public static func _render(
         _ view: borrowing Self,

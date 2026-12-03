@@ -1,13 +1,13 @@
 import HTML_Rendering_Core
 
-extension HTML.Builder {
+extension WHATWG.HTML.Builder {
     @_disfavoredOverload
-    static func buildExpression(_ expression: some HTML.View) -> HTML.AnyView {
-        HTML.AnyView(expression)
+    static func buildExpression(_ expression: some WHATWG.HTML.View) -> WHATWG.HTML.AnyView {
+        WHATWG.HTML.AnyView(expression)
     }
 
     @_disfavoredOverload
-    static func buildFinalResult(_ component: some HTML.View) -> HTML.AnyView {
-        HTML.AnyView(component)
+    static func buildFinalResult(_ component: some WHATWG.HTML.View) -> WHATWG.HTML.AnyView {
+        WHATWG.HTML.AnyView(component)
     }
 }

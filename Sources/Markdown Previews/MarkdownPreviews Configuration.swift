@@ -6,7 +6,7 @@
     @testable import Markdown_HTML_Rendering
 
     #Preview("Custom Slug - Prefixed") {
-        HTML.Document {
+        WHATWG.HTML.Document {
             Markdown(
                 configuration: {
                     var c = Markdown.Configuration.default

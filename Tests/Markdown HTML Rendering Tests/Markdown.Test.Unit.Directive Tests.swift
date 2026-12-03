@@ -12,7 +12,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "Comment",
                     rawArguments: "",
                     arguments: [:],
-                    children: HTML.AnyView { HTML.Empty() }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Empty() }
                 )
             )
             if case .suppress = result {
@@ -29,7 +29,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "UnknownDirective",
                     rawArguments: "",
                     arguments: [:],
-                    children: HTML.AnyView { HTML.Empty() }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Empty() }
                 )
             )
             if case .useDefault = result {
@@ -46,7 +46,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "Button",
                     rawArguments: "https://example.com",
                     arguments: [:],
-                    children: HTML.AnyView { HTML.Text("Click me") }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Text("Click me") }
                 )
             )
             if case .rendered = result {
@@ -63,7 +63,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "Video",
                     rawArguments: "",
                     arguments: ["source": "video.mp4"],
-                    children: HTML.AnyView { HTML.Empty() }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Empty() }
                 )
             )
             if case .rendered = result {
@@ -87,7 +87,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "Comment",
                     rawArguments: "",
                     arguments: [:],
-                    children: HTML.AnyView { HTML.Empty() }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Empty() }
                 )
             )
             if case .suppress = commentResult {
@@ -100,7 +100,7 @@ extension `Markdown Tests`.Test.Unit {
                     name: "Custom",
                     rawArguments: "",
                     arguments: [:],
-                    children: HTML.AnyView { HTML.Empty() }
+                    children: WHATWG.HTML.AnyView { WHATWG.HTML.Empty() }
                 )
             )
             if case .suppress = customResult {

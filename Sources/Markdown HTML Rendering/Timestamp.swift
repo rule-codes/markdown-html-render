@@ -1,4 +1,4 @@
-public struct Timestamp: HTML.View {
+public struct Timestamp: WHATWG.HTML.View {
     public var hour: Int
     public var minute: Int
     public var second: Int
@@ -34,11 +34,11 @@ extension Timestamp {
         return formatted
     }
 
-    public var body: some HTML.View {
-        HTML.ContentDivision.Element {
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.ContentDivision.Element {
             if let speaker {
-                HTML.StrongImportance.Element {
-                    HTML.Text(speaker)
+                WHATWG.HTML.StrongImportance.Element {
+                    WHATWG.HTML.Text(speaker)
                 }
                 .css
                 .color(DarkModeColor.gray500)
@@ -52,10 +52,10 @@ extension Timestamp {
             }
 
             let duration = self.duration
-            HTML.ContentDivision.Element {
-                HTML.ContentDivision.Element {
-                    HTML.Anchor.Element(href: .init(value: anchor)) {
-                        HTML.Text(formatted())
+            WHATWG.HTML.ContentDivision.Element {
+                WHATWG.HTML.ContentDivision.Element {
+                    WHATWG.HTML.Anchor.Element(href: .init(value: anchor)) {
+                        WHATWG.HTML.Text(formatted())
                     }
                     .attribute("data-timestamp", "\(duration)")
                     .css

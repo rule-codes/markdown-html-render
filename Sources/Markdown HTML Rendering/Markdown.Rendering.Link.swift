@@ -29,10 +29,10 @@ extension Markdown.Rendering.Link {
     public static var `default`: Self {
         .init { input in
             Markdown.Rendering.capture {
-                HTML.Anchor.Element(href: .init(input.destination ?? "#")) {
+                WHATWG.HTML.Anchor.Element(href: .init(input.destination ?? "#")) {
                     Markdown.Rendering.Replay(actions: input.children)
                 }
-                .attribute(HTML.Title.Element.tag, input.title)
+                .attribute(WHATWG.HTML.Title.Element.tag, input.title)
             }
         }
     }

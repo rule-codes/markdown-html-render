@@ -24,9 +24,9 @@ extension Markdown.Configuration.Directives {
             switch directive.name {
             case "Button":
                 .rendered(
-                    HTML.AnyView {
+                    WHATWG.HTML.AnyView {
                         VStack(alignment: .center) {
-                            HTML.Anchor.Element(href: .init(directive.rawArguments)) {
+                            WHATWG.HTML.Anchor.Element(href: .init(directive.rawArguments)) {
                                 directive.children
                             }
                             .css
@@ -40,10 +40,10 @@ extension Markdown.Configuration.Directives {
 
             case "Video":
                 .rendered(
-                    HTML.AnyView {
-                        HTML.Video.Element {
-                            HTML.Source.Element(
-                                src: directive.arguments["source"].map(HTML.Src.Attribute.init)
+                    WHATWG.HTML.AnyView {
+                        WHATWG.HTML.Video.Element {
+                            WHATWG.HTML.Source.Element(
+                                src: directive.arguments["source"].map(WHATWG.HTML.Src.Attribute.init)
                             )
                         }
                         .attribute("poster", directive.arguments["poster"])
@@ -80,13 +80,13 @@ extension Markdown.Configuration.Directives {
         public let name: String
         public let rawArguments: String
         public let arguments: [String: String]
-        public let children: HTML.AnyView
+        public let children: WHATWG.HTML.AnyView
 
         public init(
             name: String,
             rawArguments: String,
             arguments: [String: String],
-            children: HTML.AnyView
+            children: WHATWG.HTML.AnyView
         ) {
             self.name = name
             self.rawArguments = rawArguments
@@ -100,7 +100,7 @@ extension Markdown.Configuration.Directives.Directive {
 
     public enum Result: Sendable {
 
-        case rendered(HTML.AnyView)
+        case rendered(WHATWG.HTML.AnyView)
 
         case useDefault
 

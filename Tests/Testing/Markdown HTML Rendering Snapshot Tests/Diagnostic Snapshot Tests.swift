@@ -7,7 +7,7 @@ extension `Snapshot Tests`.`Diagnostic` {
     func `error diagnostic renders with error styling`() {
         snapshot(as: .html) {
             Markdown.Diagnostic(level: .error) {
-                HTML.Text("This is an error message")
+                WHATWG.HTML.Text("This is an error message")
             }
         } matches: {
             """
@@ -36,7 +36,7 @@ extension `Snapshot Tests`.`Diagnostic` {
     func `warning diagnostic renders with warning styling`() {
         snapshot(as: .html) {
             Markdown.Diagnostic(level: .warning) {
-                HTML.Text("This is a warning message")
+                WHATWG.HTML.Text("This is a warning message")
             }
         } matches: {
             """
@@ -65,7 +65,7 @@ extension `Snapshot Tests`.`Diagnostic` {
     func `issue diagnostic renders with issue styling`() {
         snapshot(as: .html) {
             Markdown.Diagnostic(level: .issue) {
-                HTML.Text("This is an issue")
+                WHATWG.HTML.Text("This is an issue")
             }
         } matches: {
             """
@@ -94,7 +94,7 @@ extension `Snapshot Tests`.`Diagnostic` {
     func `known issue diagnostic renders with muted styling`() {
         snapshot(as: .html) {
             Markdown.Diagnostic(level: .knownIssue) {
-                HTML.Text("This is a known issue")
+                WHATWG.HTML.Text("This is a known issue")
             }
         } matches: {
             """
@@ -123,7 +123,7 @@ extension `Snapshot Tests`.`Diagnostic` {
     func `runtime warning diagnostic renders with purple styling`() {
         snapshot(as: .html) {
             Markdown.Diagnostic(level: .runtimeWarning) {
-                HTML.Text("Runtime warning")
+                WHATWG.HTML.Text("Runtime warning")
             }
         } matches: {
             """

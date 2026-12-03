@@ -4,13 +4,13 @@ import Renderer_Document
 
 extension Markdown.Rendering {
 
-    struct Replay: HTML.View, Sendable {
+    struct Replay: WHATWG.HTML.View, Sendable {
         let actions: [Renderer::Renderer.Document.Action]
     }
 }
 
 extension Markdown.Rendering.Replay {
-    var body: some HTML.View { HTML.Empty() }
+    var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
 
     static func _render(
         _ view: borrowing Self,

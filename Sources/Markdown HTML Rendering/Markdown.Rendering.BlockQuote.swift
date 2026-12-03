@@ -45,10 +45,10 @@ extension Markdown.Rendering.BlockQuote {
             guard let level = input.diagnosticLevel else {
                 let style = input.style.style(input.kind)
                 return Markdown.Rendering.capture {
-                    HTML.BlockQuote.Element {
+                    WHATWG.HTML.BlockQuote.Element {
                         VStack(spacing: .rem(0.5)) {
-                            HTML.StrongImportance.Element {
-                                HTML.Text(input.kind)
+                            WHATWG.HTML.StrongImportance.Element {
+                                WHATWG.HTML.Text(input.kind)
                             }
                             .css
                             .color(style.borderColor)

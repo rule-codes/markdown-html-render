@@ -4,7 +4,7 @@ public import HTML_Rendering
 import SwiftMarkdown
 
 extension Markdown.Diagnostic {
-    public struct Icon: HTML.View, Sendable {
+    public struct Icon: WHATWG.HTML.View, Sendable {
         let rawSVG: String
 
         init(_ content: String) {
@@ -14,8 +14,8 @@ extension Markdown.Diagnostic {
 }
 
 extension Markdown.Diagnostic.Icon {
-    public var body: some HTML.View {
-        HTML.Raw(rawSVG)
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.Raw(rawSVG)
     }
 }
 

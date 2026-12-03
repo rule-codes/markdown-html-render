@@ -6,7 +6,7 @@ import HTML_Rendering
 import Renderer
 import Renderer_Document
 
-public struct Markdown: HTML_Rendering_Core::HTML.View {
+public struct Markdown: HTML_Rendering_Core::WHATWG.HTML.View {
     let markdownString: String
     let configuration: Configuration
     let rendering: Rendering
@@ -26,10 +26,10 @@ public struct Markdown: HTML_Rendering_Core::HTML.View {
 }
 
 extension Markdown {
-    public var body: some HTML.View { HTML.Empty() }
+    public var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
 
     private static let outerFrame = Rendering.Frame {
-        HTML.ContentDivision.Element {
+        WHATWG.HTML.ContentDivision.Element {
             VStack(spacing: .rem(0.5)) {
                 Rendering.Frame.Placeholder()
             }
@@ -39,7 +39,7 @@ extension Markdown {
     }
 
     private static let outerFramePreview = Rendering.Frame {
-        HTML.ContentDivision.Element {
+        WHATWG.HTML.ContentDivision.Element {
             VStack(spacing: .rem(0.5)) {
                 Rendering.Frame.Placeholder()
             }
