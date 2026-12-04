@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
@@ -17,8 +18,8 @@ extension Markdown.Diagnostic {
 
 extension Markdown.Diagnostic.Inline {
     public var body: some WHATWG.HTML.View {
-        VStack(alignment: .normal) {
-            HStack(spacing: 0.05.rem) {
+        CSS.HTML.Layout.Render.vertical(alignment: .fill) {
+            CSS.HTML.Layout.Render.horizontal(spacing: 0.05.rem) {
                 WHATWG.HTML.ContentDivision.Element {
                     WHATWG.HTML.ContentDivision.Element {
                         level.icon

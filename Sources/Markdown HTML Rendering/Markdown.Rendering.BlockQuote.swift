@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
@@ -46,7 +47,7 @@ extension Markdown.Rendering.BlockQuote {
                 let style = input.style.style(input.kind)
                 return Markdown.Rendering.capture {
                     WHATWG.HTML.BlockQuote.Element {
-                        VStack(spacing: .rem(0.5)) {
+                        CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
                             WHATWG.HTML.StrongImportance.Element {
                                 WHATWG.HTML.Text(input.kind)
                             }

@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
@@ -32,7 +33,7 @@ extension Markdown.Rendering.Image {
         .init { input in
             guard let source = input.source else { return [] }
             return Markdown.Rendering.capture {
-                VStack(alignment: .center) {
+                CSS.HTML.Layout.Render.vertical(alignment: .center) {
                     WHATWG.HTML.Anchor.Element(href: .init(value: source)) {
                         WHATWG.HTML.Image.Element(
                             src: .init(value: source),

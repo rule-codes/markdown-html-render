@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
@@ -25,7 +26,7 @@ extension Markdown.Configuration.Directives {
             case "Button":
                 .rendered(
                     WHATWG.HTML.AnyView {
-                        VStack(alignment: .center) {
+                        CSS.HTML.Layout.Render.vertical(alignment: .center) {
                             WHATWG.HTML.Anchor.Element(href: .init(directive.rawArguments)) {
                                 directive.children
                             }

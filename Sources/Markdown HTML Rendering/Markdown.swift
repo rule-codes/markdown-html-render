@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
@@ -30,7 +31,7 @@ extension Markdown {
 
     private static let outerFrame = Rendering.Frame {
         WHATWG.HTML.ContentDivision.Element {
-            VStack(spacing: .rem(0.5)) {
+            CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
                 Rendering.Frame.Placeholder()
             }
         }
@@ -40,7 +41,7 @@ extension Markdown {
 
     private static let outerFramePreview = Rendering.Frame {
         WHATWG.HTML.ContentDivision.Element {
-            VStack(spacing: .rem(0.5)) {
+            CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
                 Rendering.Frame.Placeholder()
             }
             .css

@@ -1,4 +1,5 @@
-import CSS_HTML_Layout_Rendering
+import CSS_HTML_Layout_Render
+import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 public import HTML_Rendering
@@ -18,7 +19,7 @@ extension Markdown.Diagnostic {
         @WHATWG.HTML.Builder _ message: () -> Message
     ) -> some WHATWG.HTML.View {
         WHATWG.HTML.ContentDivision.Element {
-            HStack(spacing: 0) {
+            CSS.HTML.Layout.Render.horizontal(spacing: 0) {
                 WHATWG.HTML.ContentDivision.Element {
                     WHATWG.HTML.ContentDivision.Element {
                         self.level.icon
@@ -41,7 +42,7 @@ extension Markdown.Diagnostic {
                 .padding(W3C.CSS.Padding.sides(top: .px(8), right: .px(8), bottom: .px(7), left: .px(8)))
 
                 WHATWG.HTML.ContentDivision.Element {
-                    VStack(spacing: 0.5.rem) {
+                    CSS.HTML.Layout.Render.vertical(spacing: 0.5.rem) {
                         message()
                     }
                     .class("diagnostic")
