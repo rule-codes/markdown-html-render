@@ -1,9 +1,9 @@
 import CSS_HTML_Layout_Render
-import Layout
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
 @_spi(DynamicHTML) import HTML_Rendering_Core
+import Layout
 
 extension Markdown.Rendering {
     public struct BlockQuote: Sendable {

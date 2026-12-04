@@ -11,16 +11,6 @@ extension Markdown.Rendering {
 }
 
 extension Markdown.Rendering.Strikethrough {
-    public struct Input: Sendable {
-        public let children: [Markdown.Rendering.Action]
-
-        public init(children: [Markdown.Rendering.Action]) {
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Rendering.Strikethrough {
     private static let frame = Markdown.Rendering.Frame {
         WHATWG.HTML.Strikethrough.Element {
             Markdown.Rendering.Frame.Placeholder()

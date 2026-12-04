@@ -64,32 +64,6 @@ extension Markdown.Rendering.Frame {
     }
 }
 
-extension Markdown.Rendering.Frame {
-
-    public struct Placeholder: WHATWG.HTML.View, Sendable {
-        public init() {}
-    }
-}
-
-extension Markdown.Rendering.Frame.Placeholder {
-    public var body: some WHATWG.HTML.View { WHATWG.HTML.Empty() }
-
-    public static func _render(
-        _ view: borrowing Self,
-        context: inout Renderer::Renderer.Document.Context
-    ) {
-
-        context.splice([])
-    }
-}
-
-extension Markdown.Rendering.Frame {
-    struct CaptureState {
-        var actions: [Renderer::Renderer.Document.Action] = []
-        var childrenIndex: Int? = nil
-    }
-}
-
 extension Renderer::Renderer.Document.Context {
     static func frameCapturer(
         into state: Ownership.Mutable<Markdown.Rendering.Frame.CaptureState>

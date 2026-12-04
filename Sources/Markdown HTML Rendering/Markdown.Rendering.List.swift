@@ -13,18 +13,6 @@ extension Markdown.Rendering {
 }
 
 extension Markdown.Rendering.List {
-    public struct Input: Sendable {
-        public let isOrdered: Bool
-        public let children: [Markdown.Rendering.Action]
-
-        public init(isOrdered: Bool, children: [Markdown.Rendering.Action]) {
-            self.isOrdered = isOrdered
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Rendering.List {
     private static let orderedFrame = Markdown.Rendering.Frame {
         WHATWG.HTML.OrderedList.Element {
             Markdown.Rendering.Frame.Placeholder()

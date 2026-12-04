@@ -13,16 +13,6 @@ extension Markdown.Rendering {
 }
 
 extension Markdown.Rendering.Paragraph {
-    public struct Input: Sendable {
-        public let children: [Markdown.Rendering.Action]
-
-        public init(children: [Markdown.Rendering.Action]) {
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Rendering.Paragraph {
     private static let frame = Markdown.Rendering.Frame {
         WHATWG.HTML.Paragraph.Element {
             Markdown.Rendering.Frame.Placeholder()

@@ -11,16 +11,6 @@ extension Markdown.Rendering {
 }
 
 extension Markdown.Rendering.Strong {
-    public struct Input: Sendable {
-        public let children: [Markdown.Rendering.Action]
-
-        public init(children: [Markdown.Rendering.Action]) {
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Rendering.Strong {
     private static let frame = Markdown.Rendering.Frame {
         WHATWG.HTML.StrongImportance.Element {
             Markdown.Rendering.Frame.Placeholder()
