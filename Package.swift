@@ -12,8 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Markdown HTML Rendering", targets: ["Markdown HTML Rendering"]),
-        .library(name: "Markdown Previews", targets: ["Markdown Previews"]),
+        .library(name: "Markdown HTML Render", targets: ["Markdown HTML Render"]),
+        .library(name: "Markdown HTML Render SwiftUI", targets: ["Markdown HTML Render SwiftUI"]),
 
     ],
     dependencies: [
@@ -30,7 +30,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Markdown HTML Rendering",
+            name: "Markdown HTML Render",
             dependencies: [
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "HTML Rendering Core", package: "html-render"),
@@ -46,19 +46,19 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Markdown Previews",
+            name: "Markdown HTML Render SwiftUI",
             dependencies: [
-                .target(name: "Markdown HTML Rendering")
+                .target(name: "Markdown HTML Render")
             ]
         ),
 
         .testTarget(
-            name: "Markdown HTML Rendering Tests",
+            name: "Markdown HTML Render Tests",
             dependencies: [
-                .target(name: "Markdown HTML Rendering"),
+                .target(name: "Markdown HTML Render"),
                 .product(name: "HTML Rendering Core Test Support", package: "html-render"),
             ],
-            path: "Tests/Markdown HTML Rendering Tests"
+            path: "Tests/Markdown HTML Render Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

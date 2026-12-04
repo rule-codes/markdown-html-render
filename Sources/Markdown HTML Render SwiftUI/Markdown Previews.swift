@@ -1,7 +1,7 @@
 #if canImport(SwiftUI) && (os(macOS) || os(iOS))
     import SwiftUI
     import HTML_Rendering_Core
-    @testable import Markdown_HTML_Rendering
+    @testable import Markdown_HTML_Render
 
     #Preview("Heading") {
         WHATWG.HTML.Document {

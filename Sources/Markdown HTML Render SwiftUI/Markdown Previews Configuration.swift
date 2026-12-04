@@ -3,7 +3,7 @@
     import HTML_Rendering
     @_spi(DynamicHTML) import HTML_Rendering_Core
     import CSS_HTML_Rendering
-    @testable import Markdown_HTML_Rendering
+    @testable import Markdown_HTML_Render
 
     #Preview("Custom Slug - Prefixed") {
         WHATWG.HTML.Document {

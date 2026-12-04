@@ -1,4 +1,4 @@
-import Markdown_HTML_Rendering
+import Markdown_HTML_Render
 import Testing
 
 extension `Markdown Tests`.Test.Integration {

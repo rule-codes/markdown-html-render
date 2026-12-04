@@ -2,5 +2,5 @@ version: 1
 builder:
   configs:
   - documentation_targets:
-    - Markdown HTML Rendering
-    - Markdown Previews
+    - Markdown HTML Render
+    - Markdown HTML Render SwiftUI

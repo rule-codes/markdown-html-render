@@ -1,5 +1,5 @@
 import HTML_Rendering_Core_Test_Support
-import Markdown_HTML_Rendering
+import Markdown_HTML_Render
 import Testing
 
 extension `Snapshot Tests`.`Markdown HTML` {
