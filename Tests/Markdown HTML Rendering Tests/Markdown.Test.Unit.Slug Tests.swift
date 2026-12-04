@@ -3,11 +3,11 @@ import Testing
 
 extension `Markdown Tests`.Test.Unit {
     @Suite
-    struct `SlugGenerator` {
+    struct `Slug` {
         @Test
         func `default generator converts text to lowercase slug`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello World",
                 existingSlugs: []
             )
@@ -16,8 +16,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `default generator strips non-alphanumeric characters`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello, World! How's it going?",
                 existingSlugs: []
             )
@@ -26,8 +26,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `default generator deduplicates existing slugs`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello",
                 existingSlugs: ["hello"]
             )
@@ -36,8 +36,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `default generator deduplicates multiple collisions`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello",
                 existingSlugs: ["hello", "hello-1", "hello-2"]
             )
@@ -46,8 +46,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `prefixed generator prepends prefix`() {
-            let gen = Markdown.Configuration.SlugGenerator.prefixed("doc")
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.prefixed("doc")
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello World",
                 existingSlugs: []
             )
@@ -56,8 +56,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `prefixed generator deduplicates with prefix`() {
-            let gen = Markdown.Configuration.SlugGenerator.prefixed("doc")
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.prefixed("doc")
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello",
                 existingSlugs: ["doc-hello"]
             )
@@ -66,10 +66,10 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `custom generator uses provided transform`() {
-            let gen = Markdown.Configuration.SlugGenerator.custom { text in
+            let gen = Markdown.Configuration.Slug.custom { text in
                 text.uppercased().replacing(" ", with: "_")
             }
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello World",
                 existingSlugs: []
             )
@@ -78,10 +78,10 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `custom generator deduplicates`() {
-            let gen = Markdown.Configuration.SlugGenerator.custom { text in
+            let gen = Markdown.Configuration.Slug.custom { text in
                 text.lowercased()
             }
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let input = Markdown.Configuration.Slug.Input(
                 text: "hello",
                 existingSlugs: ["hello"]
             )
@@ -90,8 +90,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `default generator handles numbers in text`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Chapter 1 Introduction",
                 existingSlugs: []
             )
@@ -100,8 +100,8 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `default generator handles single word`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Overview",
                 existingSlugs: []
             )

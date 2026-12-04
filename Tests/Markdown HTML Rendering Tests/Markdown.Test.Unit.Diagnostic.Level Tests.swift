@@ -37,19 +37,19 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `diagnostic style default resolves error`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
             #expect(style.level("Error") != nil)
         }
 
         @Test
         func `diagnostic style default resolves warning`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
             #expect(style.level("Warning") != nil)
         }
 
         @Test
         func `diagnostic style default returns nil for unknown`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
             #expect(style.level("Info") == nil)
         }
     }

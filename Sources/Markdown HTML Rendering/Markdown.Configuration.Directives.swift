@@ -74,37 +74,3 @@ extension Markdown.Configuration.Directives {
         }
     }
 }
-
-extension Markdown.Configuration.Directives {
-
-    public struct Directive: Sendable {
-        public let name: String
-        public let rawArguments: String
-        public let arguments: [String: String]
-        public let children: WHATWG.HTML.AnyView
-
-        public init(
-            name: String,
-            rawArguments: String,
-            arguments: [String: String],
-            children: WHATWG.HTML.AnyView
-        ) {
-            self.name = name
-            self.rawArguments = rawArguments
-            self.arguments = arguments
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Configuration.Directives.Directive {
-
-    public enum Result: Sendable {
-
-        case rendered(WHATWG.HTML.AnyView)
-
-        case useDefault
-
-        case suppress
-    }
-}

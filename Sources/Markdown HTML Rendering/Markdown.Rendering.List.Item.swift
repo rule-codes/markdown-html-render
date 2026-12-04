@@ -3,8 +3,8 @@ import CSS_HTML_Rendering
 import HTML_Rendering
 import Layout
 
-extension Markdown.Rendering {
-    public struct ListItem: Sendable {
+extension Markdown.Rendering.List {
+    public struct Item: Sendable {
         public var render: @Sendable (Input) -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable (Input) -> [Renderer.Document.Action]) {
@@ -13,17 +13,7 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.ListItem {
-    public struct Input: Sendable {
-        public let children: [Markdown.Rendering.Action]
-
-        public init(children: [Markdown.Rendering.Action]) {
-            self.children = children
-        }
-    }
-}
-
-extension Markdown.Rendering.ListItem {
+extension Markdown.Rendering.List.Item {
     private static let frame = Markdown.Rendering.Frame {
         WHATWG.HTML.ListItem.Element {
             CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
@@ -35,4 +25,9 @@ extension Markdown.Rendering.ListItem {
     public static var `default`: Self {
         .init { input in frame.applying(children: input.children) }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.List.Item")
+    public typealias ListItem = Markdown.Rendering.List.Item
 }

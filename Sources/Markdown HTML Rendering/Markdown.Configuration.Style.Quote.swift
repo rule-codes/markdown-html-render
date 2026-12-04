@@ -4,7 +4,7 @@ import HTML_Rendering
 
 extension Markdown.Configuration.Style {
 
-    public struct BlockQuoteStyle: Sendable {
+    public struct Quote: Sendable {
         public var style:
             @Sendable (_ name: String) -> (
                 backgroundColor: DarkModeColor, borderColor: DarkModeColor
@@ -21,7 +21,7 @@ extension Markdown.Configuration.Style {
     }
 }
 
-extension Markdown.Configuration.Style.BlockQuoteStyle {
+extension Markdown.Configuration.Style.Quote {
     public static var `default`: Self {
         .init { name in
             switch name {
@@ -47,9 +47,14 @@ extension Markdown.Configuration.Style.BlockQuoteStyle {
         backgroundColor: DarkModeColor,
         borderColor: DarkModeColor
     ) -> Self {
-        Markdown.Configuration.Style.BlockQuoteStyle { n in
+        Markdown.Configuration.Style.Quote { n in
             if n == name { return (backgroundColor: backgroundColor, borderColor: borderColor) }
             return self.style(n)
         }
     }
+}
+
+extension Markdown.Configuration.Style {
+    @available(*, deprecated, renamed: "Markdown.Configuration.Style.Quote")
+    public typealias BlockQuoteStyle = Markdown.Configuration.Style.Quote
 }

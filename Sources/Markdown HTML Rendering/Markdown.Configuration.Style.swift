@@ -5,13 +5,13 @@ import HTML_Rendering
 extension Markdown.Configuration {
 
     public struct Style: Sendable {
-        public var diagnostic: DiagnosticStyle
-        public var blockQuote: BlockQuoteStyle
+        public var diagnostic: Diagnostic
+        public var blockQuote: Quote
         public var icons: Icons
 
         public init(
-            diagnostic: DiagnosticStyle = .default,
-            blockQuote: BlockQuoteStyle = .default,
+            diagnostic: Diagnostic = .default,
+            blockQuote: Quote = .default,
             icons: Icons = .default
         ) {
             self.diagnostic = diagnostic

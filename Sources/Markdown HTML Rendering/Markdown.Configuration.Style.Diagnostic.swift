@@ -4,7 +4,7 @@ import HTML_Rendering
 
 extension Markdown.Configuration.Style {
 
-    public struct DiagnosticStyle: Sendable {
+    public struct Diagnostic: Sendable {
         public var level: @Sendable (_ name: String) -> Markdown.Diagnostic.Level?
 
         public init(_ level: @escaping @Sendable (_ name: String) -> Markdown.Diagnostic.Level?) {
@@ -13,7 +13,7 @@ extension Markdown.Configuration.Style {
     }
 }
 
-extension Markdown.Configuration.Style.DiagnosticStyle {
+extension Markdown.Configuration.Style.Diagnostic {
     public static var `default`: Self {
         .init { name in
             switch name {
@@ -28,9 +28,14 @@ extension Markdown.Configuration.Style.DiagnosticStyle {
     }
 
     public func adding(_ name: String, _ diagnosticLevel: Markdown.Diagnostic.Level) -> Self {
-        Markdown.Configuration.Style.DiagnosticStyle { n in
+        Markdown.Configuration.Style.Diagnostic { n in
             if n == name { return diagnosticLevel }
             return self.level(n)
         }
     }
+}
+
+extension Markdown.Configuration.Style {
+    @available(*, deprecated, renamed: "Markdown.Configuration.Style.Diagnostic")
+    public typealias DiagnosticStyle = Markdown.Configuration.Style.Diagnostic
 }

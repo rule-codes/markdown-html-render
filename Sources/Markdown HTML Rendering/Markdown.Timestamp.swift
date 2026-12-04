@@ -1,20 +1,26 @@
-public struct Timestamp: WHATWG.HTML.View {
-    public var hour: Int
-    public var minute: Int
-    public var second: Int
-    public var speaker: String?
+extension Markdown {
+    public struct Timestamp: WHATWG.HTML.View {
+        public var hour: Int
+        public var minute: Int
+        public var second: Int
+        public var speaker: String?
 
-    public init?(format: String, speaker: String?) {
-        let components = format.split(separator: ":")
-        guard let second = components.last.flatMap({ Int($0) }) else { return nil }
-        self.hour = components.dropLast(2).last.flatMap { Int($0) } ?? 0
-        self.minute = components.dropLast().last.flatMap { Int($0) } ?? 0
-        self.second = second
-        self.speaker = speaker
+        public init?(format: String, speaker: String?) {
+            let components = format.split(separator: ":")
+            guard let second = components.last.flatMap({ Int($0) }) else { return nil }
+            self.hour = components.dropLast(2).last.flatMap { Int($0) } ?? 0
+            self.minute = components.dropLast().last.flatMap { Int($0) } ?? 0
+            self.second = second
+            self.speaker = speaker
+        }
     }
 }
 
-extension Timestamp {
+/// The timestamp of a transcript, before it moved under ``Markdown``.
+@available(*, deprecated, renamed: "Markdown.Timestamp")
+public typealias Timestamp = Markdown.Timestamp
+
+extension Markdown.Timestamp {
     public var duration: Int {
         hour * 60 * 60 + minute * 60 + second
     }

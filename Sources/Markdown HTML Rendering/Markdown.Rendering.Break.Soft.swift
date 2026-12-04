@@ -1,5 +1,5 @@
-extension Markdown.Rendering {
-    public struct SoftBreak: Sendable {
+extension Markdown.Rendering.Break {
+    public struct Soft: Sendable {
         public var render: @Sendable () -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable () -> [Renderer.Document.Action]) {
@@ -8,10 +8,15 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.SoftBreak {
+extension Markdown.Rendering.Break.Soft {
     public static var `default`: Self {
         .init {
             [.text(" ")]
         }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Soft")
+    public typealias SoftBreak = Markdown.Rendering.Break.Soft
 }

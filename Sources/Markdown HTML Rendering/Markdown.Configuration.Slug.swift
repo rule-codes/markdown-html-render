@@ -4,7 +4,7 @@ import HTML_Rendering
 
 extension Markdown.Configuration {
 
-    public struct SlugGenerator: Sendable {
+    public struct Slug: Sendable {
         public var generate: @Sendable (Input) -> String
 
         public init(_ generate: @escaping @Sendable (Input) -> String) {
@@ -13,17 +13,7 @@ extension Markdown.Configuration {
     }
 }
 
-extension Markdown.Configuration.SlugGenerator {
-    public struct Input: Sendable {
-        public let text: String
-        public let existingSlugs: Swift.Set<String>
-
-        public init(text: String, existingSlugs: Swift.Set<String>) {
-            self.text = text
-            self.existingSlugs = existingSlugs
-        }
-    }
-
+extension Markdown.Configuration.Slug {
     public static var `default`: Self {
         .init { input in
             let baseSlug = input.text
@@ -75,4 +65,9 @@ extension Markdown.Configuration.SlugGenerator {
             return slug
         }
     }
+}
+
+extension Markdown.Configuration {
+    @available(*, deprecated, renamed: "Markdown.Configuration.Slug")
+    public typealias SlugGenerator = Markdown.Configuration.Slug
 }

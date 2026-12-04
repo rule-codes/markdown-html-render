@@ -14,10 +14,10 @@ extension `Markdown Tests`.Test.Unit {
 
         @Test
         func `custom configuration preserves provided values`() {
-            let slugGen = Markdown.Configuration.SlugGenerator.prefixed("test")
+            let slugGen = Markdown.Configuration.Slug.prefixed("test")
             let config = Markdown.Configuration(slugGenerator: slugGen)
 
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Hello World",
                 existingSlugs: []
             )
@@ -30,7 +30,7 @@ extension `Markdown Tests`.Test.Unit {
             let fromStatic = Markdown.Configuration.default
             let fromInit = Markdown.Configuration()
 
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Test Heading",
                 existingSlugs: []
             )

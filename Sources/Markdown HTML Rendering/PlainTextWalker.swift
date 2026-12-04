@@ -1,49 +1,49 @@
 extension String {
 
-    public init(stripping markup: any SwiftMarkdown.Markup) {
+    public init(stripping markup: some Markdown.Syntax.Markup) {
         var walker = PlainTextWalker()
         walker.visit(markup)
         self = walker.text
     }
 
     public init(stripping markdown: String) {
-        self.init(stripping: SwiftMarkdown.Document(parsing: markdown))
+        self.init(stripping: Markdown.Syntax.Document(parsing: markdown))
     }
 }
 
-private struct PlainTextWalker: SwiftMarkdown.MarkupWalker {
+private struct PlainTextWalker: Markdown.Syntax.MarkupWalker {
     var text = ""
 }
 
 extension PlainTextWalker {
-    mutating func visitEmphasis(_ emphasis: SwiftMarkdown.Emphasis) {
+    mutating func visitEmphasis(_ emphasis: Markdown.Syntax.Emphasis) {
         text.append(emphasis.plainText)
     }
-    mutating func visitHeading(_ heading: SwiftMarkdown.Heading) {
+    mutating func visitHeading(_ heading: Markdown.Syntax.Heading) {
         text.append(heading.plainText)
     }
-    mutating func visitInlineCode(_ inlineCode: SwiftMarkdown.InlineCode) {
+    mutating func visitInlineCode(_ inlineCode: Markdown.Syntax.InlineCode) {
         text.append(inlineCode.code)
     }
-    mutating func visitLineBreak(_ lineBreak: SwiftMarkdown.LineBreak) {
+    mutating func visitLineBreak(_ lineBreak: Markdown.Syntax.LineBreak) {
         text.append(" ")
     }
-    mutating func visitLink(_ link: SwiftMarkdown.Link) {
+    mutating func visitLink(_ link: Markdown.Syntax.Link) {
         text.append(link.plainText)
     }
-    mutating func visitListItem(_ listItem: SwiftMarkdown.ListItem) {
+    mutating func visitListItem(_ listItem: Markdown.Syntax.ListItem) {
         for child in listItem.children { visit(child) }
     }
-    mutating func visitSoftBreak(_ softBreak: SwiftMarkdown.SoftBreak) {
+    mutating func visitSoftBreak(_ softBreak: Markdown.Syntax.SoftBreak) {
         text.append(" ")
     }
-    mutating func visitStrong(_ strong: SwiftMarkdown.Strong) {
+    mutating func visitStrong(_ strong: Markdown.Syntax.Strong) {
         text.append(strong.plainText)
     }
-    mutating func visitText(_ text: SwiftMarkdown.Text) {
+    mutating func visitText(_ text: Markdown.Syntax.Text) {
         self.text.append(text.plainText)
     }
-    mutating func visitUnorderedList(_ unorderedList: SwiftMarkdown.UnorderedList) {
+    mutating func visitUnorderedList(_ unorderedList: Markdown.Syntax.UnorderedList) {
         for child in unorderedList.children { visit(child) }
     }
 }

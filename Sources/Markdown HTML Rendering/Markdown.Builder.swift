@@ -59,11 +59,14 @@ extension Markdown {
 
 extension Markdown.Builder {
 
-    public static func buildFinalResultWithParagraphs(_ component: [String]) -> String {
-        return component.filter { !$0.isEmpty }.joined(separator: "\n\n")
+    /// Joins the paragraphs with one blank line between them, and drops the empty ones.
+    public static func join(paragraphs: [String]) -> String {
+        return paragraphs.filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 
-    public static func processMarkdownSections(_ lines: [String]) -> String {
+    /// Joins the lines into sections: an empty line ends a section, and one blank line
+    /// separates two sections.
+    public static func join(sections lines: [String]) -> String {
         var result: [String] = []
         var currentSection: [String] = []
 
@@ -86,6 +89,18 @@ extension Markdown.Builder {
     }
 }
 
+extension Markdown.Builder {
+    @available(*, deprecated, renamed: "join(paragraphs:)")
+    public static func buildFinalResultWithParagraphs(_ component: [String]) -> String {
+        join(paragraphs: component)
+    }
+
+    @available(*, deprecated, renamed: "join(sections:)")
+    public static func processMarkdownSections(_ lines: [String]) -> String {
+        join(sections: lines)
+    }
+}
+
 extension String {
     @_disfavoredOverload
     public init(@Markdown.Builder markdown builder: () -> String) {
@@ -94,11 +109,11 @@ extension String {
     @_disfavoredOverload
 
     public init(@Markdown.Builder markdownWithParagraphs builder: () -> [String]) {
-        self = Markdown.Builder.buildFinalResultWithParagraphs(builder())
+        self = Markdown.Builder.join(paragraphs: builder())
     }
     @_disfavoredOverload
 
     public init(@Markdown.Builder markdownSections builder: () -> [String]) {
-        self = Markdown.Builder.processMarkdownSections(builder())
+        self = Markdown.Builder.join(sections: builder())
     }
 }

@@ -11,12 +11,12 @@ extension Markdown.Rendering.Heading {
         public let children: [Markdown.Rendering.Action]
 
         public init(
-            level: Int,
+            level: some BinaryInteger,
             slug: String,
             plainText: String,
             children: [Markdown.Rendering.Action]
         ) {
-            self.level = level
+            self.level = Int(level)
             self.slug = slug
             self.plainText = plainText
             self.children = children

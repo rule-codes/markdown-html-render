@@ -3,7 +3,7 @@ import Testing
 
 extension `Markdown Tests`.Test.Unit {
     @Suite
-    struct `PlainTextWalker` {
+    struct `Plain Text` {
         @Test
         func `strips emphasis from text`() {
             let result = String(stripping: "*italic* text")

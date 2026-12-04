@@ -1,13 +1,13 @@
 import Markdown_HTML_Rendering
 import Testing
 
-extension `Markdown Tests`.Test.EdgeCase {
+extension `Markdown Tests`.Test.`Edge Case` {
     @Suite
     struct `SlugGeneration` {
         @Test
         func `empty string produces empty slug`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "",
                 existingSlugs: []
             )
@@ -17,8 +17,8 @@ extension `Markdown Tests`.Test.EdgeCase {
 
         @Test
         func `special characters only produces empty slug`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "!@#$%^&*()",
                 existingSlugs: []
             )
@@ -28,8 +28,8 @@ extension `Markdown Tests`.Test.EdgeCase {
 
         @Test
         func `unicode text produces slug`() {
-            let gen = Markdown.Configuration.SlugGenerator.default
-            let input = Markdown.Configuration.SlugGenerator.Input(
+            let gen = Markdown.Configuration.Slug.default
+            let input = Markdown.Configuration.Slug.Input(
                 text: "Cafe\u{0301} Latte\u{0301}",
                 existingSlugs: []
             )
@@ -42,26 +42,26 @@ extension `Markdown Tests`.Test.EdgeCase {
     struct `TimestampEdgeCases` {
         @Test
         func `empty format returns nil`() {
-            let ts = Markdown_HTML_Rendering::Timestamp(format: "", speaker: nil)
+            let ts = Markdown.Timestamp(format: "", speaker: nil)
             #expect(ts == nil)
         }
 
         @Test
         func `non-numeric format returns nil`() {
-            let ts = Markdown_HTML_Rendering::Timestamp(format: "abc:def", speaker: nil)
+            let ts = Markdown.Timestamp(format: "abc:def", speaker: nil)
             #expect(ts == nil)
         }
 
         @Test
         func `large hour value`() {
-            let ts = Markdown_HTML_Rendering::Timestamp(format: "99:59:59", speaker: nil)
+            let ts = Markdown.Timestamp(format: "99:59:59", speaker: nil)
             #expect(ts != nil)
             #expect(ts?.duration == 99 * 3600 + 59 * 60 + 59)
         }
 
         @Test
         func `zero duration timestamp`() {
-            let ts = Markdown_HTML_Rendering::Timestamp(format: "0:00", speaker: nil)
+            let ts = Markdown.Timestamp(format: "0:00", speaker: nil)
             #expect(ts != nil)
             #expect(ts?.duration == 0)
             #expect(ts?.id == "t0")

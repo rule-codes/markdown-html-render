@@ -12,5 +12,5 @@ extension `Markdown Tests` {
 }
 
 extension `Markdown Tests`.Test {
-    @Suite struct EdgeCase {}
+    @Suite struct `Edge Case` {}
 }

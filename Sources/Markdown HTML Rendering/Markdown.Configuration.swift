@@ -7,12 +7,12 @@ extension Markdown {
     public struct Configuration: Sendable {
         public var directives: Directives
         public var style: Style
-        public var slugGenerator: SlugGenerator
+        public var slugGenerator: Slug
 
         public init(
             directives: Directives = .default,
             style: Style = .default,
-            slugGenerator: SlugGenerator = .default
+            slugGenerator: Slug = .default
         ) {
             self.directives = directives
             self.style = style

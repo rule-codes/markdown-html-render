@@ -6,8 +6,8 @@ extension `Markdown Tests`.Test.Integration {
     struct `TableOfContents` {
         @Test
         func `extracts headings with timestamps from markdown`() {
-            let toc = Markdown.tableOfContents(
-                from: """
+            let toc = Markdown.sections(
+                in: """
                     # Section 1
                     @T(0:00)
                     Content
@@ -30,8 +30,8 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `headings without timestamps not in table of contents`() {
-            let toc = Markdown.tableOfContents(
-                from: """
+            let toc = Markdown.sections(
+                in: """
                     # Section 1
                     Content
                     ## Section 1.1
@@ -43,20 +43,20 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `empty markdown returns empty table of contents`() {
-            let toc = Markdown.tableOfContents(from: "")
+            let toc = Markdown.sections(in: "")
             #expect(toc.isEmpty)
         }
 
         @Test
         func `markdown without headings returns empty`() {
-            let toc = Markdown.tableOfContents(from: "Just a paragraph of text.")
+            let toc = Markdown.sections(in: "Just a paragraph of text.")
             #expect(toc.isEmpty)
         }
 
         @Test
         func `headings get unique slugs`() {
-            let toc = Markdown.tableOfContents(
-                from: """
+            let toc = Markdown.sections(
+                in: """
                     # Hello
                     @T(0:00)
                     Text
@@ -73,8 +73,8 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `table of contents with timestamps`() {
-            let toc = Markdown.tableOfContents(
-                from: """
+            let toc = Markdown.sections(
+                in: """
                     # Section 1
                     @T(0:00)
                     Content
@@ -106,8 +106,8 @@ extension `Markdown Tests`.Test.Integration {
             let config = Markdown.Configuration(
                 slugGenerator: .prefixed("test")
             )
-            let toc = Markdown.tableOfContents(
-                from: "# Hello\n@T(0:00)\nContent",
+            let toc = Markdown.sections(
+                in: "# Hello\n@T(0:00)\nContent",
                 configuration: config
             )
             #expect(toc.first?.id == "test-hello")
@@ -115,10 +115,10 @@ extension `Markdown Tests`.Test.Integration {
     }
 
     @Suite
-    struct `DiagnosticStyle` {
+    struct `Diagnostic Style` {
         @Test
         func `default diagnostic style resolves standard names`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
             #expect(style.level("Error") != nil)
             #expect(style.level("Warning") != nil)
             #expect(style.level("Expected Failure") != nil)
@@ -128,14 +128,14 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `default diagnostic style returns nil for unknown`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
             #expect(style.level("Unknown") == nil)
             #expect(style.level("Note") == nil)
         }
 
         @Test
         func `adding custom diagnostic level`() {
-            let style = Markdown.Configuration.Style.DiagnosticStyle.default
+            let style = Markdown.Configuration.Style.Diagnostic.default
                 .adding("Custom", .error)
             #expect(style.level("Custom") != nil)
             #expect(style.level("Error") != nil)
@@ -143,10 +143,10 @@ extension `Markdown Tests`.Test.Integration {
     }
 
     @Suite
-    struct `BlockQuoteStyle` {
+    struct `Quote Style` {
         @Test
         func `default block quote style resolves standard names`() {
-            let style = Markdown.Configuration.Style.BlockQuoteStyle.default
+            let style = Markdown.Configuration.Style.Quote.default
             let warning = style.style("Warning")
             _ = warning.backgroundColor
             _ = warning.borderColor
@@ -154,7 +154,7 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `adding custom block quote style`() {
-            let style = Markdown.Configuration.Style.BlockQuoteStyle.default
+            let style = Markdown.Configuration.Style.Quote.default
                 .adding(
                     "Custom",
                     backgroundColor: .background.info,
@@ -190,12 +190,12 @@ extension `Markdown Tests`.Test.Integration {
     struct `BlockQuote Rendering` {
         @Test
         func `default block quote renderer uses the configured style`() {
-            let configured = Markdown.Configuration.Style.BlockQuoteStyle.default
+            let configured = Markdown.Configuration.Style.Quote.default
                 .adding("Custom", backgroundColor: .background.warning, borderColor: .border.warning)
-            let withDefault = Markdown.Rendering.BlockQuote.default.render(
+            let withDefault = Markdown.Rendering.Quote.default.render(
                 .init(kind: "Custom", children: [], isDiagnostic: false, diagnosticLevel: nil)
             )
-            let withConfigured = Markdown.Rendering.BlockQuote.default.render(
+            let withConfigured = Markdown.Rendering.Quote.default.render(
                 .init(
                     kind: "Custom",
                     children: [],
@@ -209,18 +209,40 @@ extension `Markdown Tests`.Test.Integration {
 
         @Test
         func `default block quote renderer output is unchanged for the default style`() {
-            let input = Markdown.Rendering.BlockQuote.Input(
+            let input = Markdown.Rendering.Quote.Input(
                 kind: "Tip",
                 children: [],
                 isDiagnostic: false,
                 diagnosticLevel: nil,
                 style: .default
             )
-            let first = Markdown.Rendering.BlockQuote.default.render(input)
-            let second = Markdown.Rendering.BlockQuote.default.render(
+            let first = Markdown.Rendering.Quote.default.render(input)
+            let second = Markdown.Rendering.Quote.default.render(
                 .init(kind: "Tip", children: [], isDiagnostic: false, diagnosticLevel: nil)
             )
             #expect(String(describing: first) == String(describing: second))
+        }
+    }
+
+    @Suite
+    struct `List Rendering` {
+        @Test
+        func `default list renderer renders an ordered list as ol and an unordered list as ul`() {
+            let ordered = Markdown.Rendering.List.default.render(
+                .init(isOrdered: true, children: [])
+            )
+            let unordered = Markdown.Rendering.List.default.render(
+                .init(isOrdered: false, children: [])
+            )
+            #expect(String(describing: ordered).contains(#"tagName: "ol""#))
+            #expect(String(describing: unordered).contains(#"tagName: "ul""#))
+        }
+
+        @Test
+        func `default rendering keeps the item renderer under the list renderer`() {
+            let rendering = Markdown.Rendering()
+            let item = rendering.list.item.render(.init(children: []))
+            #expect(String(describing: item).contains(#"tagName: "li""#))
         }
     }
 }

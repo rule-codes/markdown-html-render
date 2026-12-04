@@ -14,7 +14,7 @@ extension Markdown.Rendering {
         public let suffix: [Action]
 
         public init<V: WHATWG.HTML.View>(@WHATWG.HTML.Builder _ content: () -> V) {
-            let state = Ownership.Mutable(CaptureState())
+            let state = Ownership.Mutable(Capture())
             var context = Renderer::Renderer.Document.Context.frameCapturer(into: state)
             context.render(content())
 
@@ -45,13 +45,10 @@ extension Markdown.Rendering.Frame {
     ) -> [Markdown.Rendering.Action] {
         if attributes.isEmpty { return applying(children: children) }
 
-        var insertIndex = prefix.count
-        for i in stride(from: prefix.count - 1, through: 0, by: -1) {
-            if case .push(.element) = prefix[i] {
-                insertIndex = i
-                break
-            }
-        }
+        let insertIndex =
+            prefix.lastIndex { action in
+                if case .push(.element) = action { true } else { false }
+            } ?? prefix.endIndex
 
         var result: [Markdown.Rendering.Action] = []
         result.reserveCapacity(prefix.count + attributes.count + children.count + suffix.count)
@@ -66,7 +63,7 @@ extension Markdown.Rendering.Frame {
 
 extension Renderer::Renderer.Document.Context {
     static func frameCapturer(
-        into state: Ownership.Mutable<Markdown.Rendering.Frame.CaptureState>
+        into state: Ownership.Mutable<Markdown.Rendering.Frame.Capture>
     ) -> Self {
         .init(
             text: { state.value.actions.append(.text($0)) },

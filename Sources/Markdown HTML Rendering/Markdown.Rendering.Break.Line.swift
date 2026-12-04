@@ -1,7 +1,7 @@
 import HTML_Rendering
 
-extension Markdown.Rendering {
-    public struct LineBreak: Sendable {
+extension Markdown.Rendering.Break {
+    public struct Line: Sendable {
         public var render: @Sendable () -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable () -> [Renderer.Document.Action]) {
@@ -10,10 +10,15 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.LineBreak {
+extension Markdown.Rendering.Break.Line {
     private static let cached = Markdown.Rendering.capture { WHATWG.HTML.BR.Element() }
 
     public static var `default`: Self {
         .init { cached }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Line")
+    public typealias LineBreak = Markdown.Rendering.Break.Line
 }

@@ -42,7 +42,7 @@ extension Markdown.Rendering.Heading {
 
     private static let linkIconTemplate: [Renderer.Document.Action] = Markdown.Rendering.capture {
         WHATWG.HTML.Anchor.Element(href: .init(value: "__HEADING_SLUG__")) {
-            LinkIcon()
+            Markdown.Rendering.Link.Icon()
         }
         .css
         .color(.branding.accent)

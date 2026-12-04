@@ -8,19 +8,19 @@ import Standard_Library_Extensions
 
 extension Markdown.Rendering {
 
-    struct Converter: SwiftMarkdown.MarkupVisitor {
+    struct Converter: Markdown.Syntax.MarkupVisitor {
         let rendering: Markdown.Rendering
         let configuration: Markdown.Configuration
         let previewOnly: Bool
 
-        private var currentTimestamp: Timestamp?
+        private var currentTimestamp: Markdown.Timestamp?
         private var currentSection: (title: String, id: String, level: Int)?
         private var existingSlugs: Swift.Set<String> = []
-        var tableOfContents: [Markdown.Section] = []
+        var sections: [Markdown.Section] = []
 
         init(
-            rendering: Markdown.Rendering,
             configuration: Markdown.Configuration,
+            rendering: Markdown.Rendering,
             previewOnly: Bool
         ) {
             self.rendering = rendering
@@ -34,24 +34,24 @@ extension Markdown.Rendering.Converter {
     typealias Result = [Renderer.Document.Action]
 
     mutating func defaultVisit(
-        _ markup: any SwiftMarkdown.Markup
+        _ markup: any Markdown.Syntax.Markup
     ) -> [Renderer.Document.Action] {
         var actions: [Renderer.Document.Action] = []
         for child in markup.children {
-            if previewOnly && tableOfContents.count > 1 { break }
+            if previewOnly && sections.count > 1 { break }
             actions.append(contentsOf: visit(child))
         }
         return actions
     }
 
     mutating func visitText(
-        _ text: SwiftMarkdown.Text
+        _ text: Markdown.Syntax.Text
     ) -> [Renderer.Document.Action] {
         rendering.text.render(.init(text: text.string))
     }
 
     mutating func visitHeading(
-        _ heading: SwiftMarkdown.Heading
+        _ heading: Markdown.Syntax.Heading
     ) -> [Renderer.Document.Action] {
         let slug = generateSlug(for: heading.plainText)
         currentSection = (title: heading.plainText, id: slug, level: heading.level)
@@ -72,7 +72,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitParagraph(
-        _ paragraph: SwiftMarkdown.Paragraph
+        _ paragraph: Markdown.Syntax.Paragraph
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in paragraph.children {
@@ -82,7 +82,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitCodeBlock(
-        _ codeBlock: SwiftMarkdown.CodeBlock
+        _ codeBlock: Markdown.Syntax.CodeBlock
     ) -> [Renderer.Document.Action] {
         let languageInfo: (language: String?, highlightLines: String?)
         if let lang = codeBlock.language {
@@ -105,10 +105,12 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitBlockQuote(
-        _ blockQuote: SwiftMarkdown.BlockQuote
+        _ blockQuote: Markdown.Syntax.BlockQuote
     ) -> [Renderer.Document.Action] {
-        let aside = SwiftMarkdown.Aside(blockQuote)
+        let aside = Markdown.Syntax.Aside(blockQuote)
         let kind = aside.kind.displayName
+        // swift-linter:disable:next raw value access
+        // REASON: Aside.Kind of swift-markdown gives its name only as rawValue; displayName differs for kinds such as SeeAlso.
         let diagnosticLevel = configuration.style.diagnostic.level(aside.kind.rawValue)
 
         var childActions: [Renderer.Document.Action] = []
@@ -128,7 +130,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitEmphasis(
-        _ emphasis: SwiftMarkdown.Emphasis
+        _ emphasis: Markdown.Syntax.Emphasis
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in emphasis.children {
@@ -138,7 +140,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitStrong(
-        _ strong: SwiftMarkdown.Strong
+        _ strong: Markdown.Syntax.Strong
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in strong.children {
@@ -148,7 +150,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitStrikethrough(
-        _ strikethrough: SwiftMarkdown.Strikethrough
+        _ strikethrough: Markdown.Syntax.Strikethrough
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in strikethrough.children {
@@ -158,13 +160,13 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitInlineCode(
-        _ inlineCode: SwiftMarkdown.InlineCode
+        _ inlineCode: Markdown.Syntax.InlineCode
     ) -> [Renderer.Document.Action] {
         rendering.inlineCode.render(.init(code: inlineCode.code))
     }
 
     mutating func visitLink(
-        _ link: SwiftMarkdown.Link
+        _ link: Markdown.Syntax.Link
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in link.children {
@@ -180,7 +182,7 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitImage(
-        _ image: SwiftMarkdown.Image
+        _ image: Markdown.Syntax.Image
     ) -> [Renderer.Document.Action] {
         rendering.image.render(
             .init(
@@ -192,37 +194,37 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitOrderedList(
-        _ orderedList: SwiftMarkdown.OrderedList
+        _ orderedList: Markdown.Syntax.OrderedList
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in orderedList.children {
             childActions.append(contentsOf: visit(child))
         }
-        return rendering.orderedList.render(.init(isOrdered: true, children: childActions))
+        return rendering.list.render(.init(isOrdered: true, children: childActions))
     }
 
     mutating func visitUnorderedList(
-        _ unorderedList: SwiftMarkdown.UnorderedList
+        _ unorderedList: Markdown.Syntax.UnorderedList
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in unorderedList.children {
             childActions.append(contentsOf: visit(child))
         }
-        return rendering.unorderedList.render(.init(isOrdered: false, children: childActions))
+        return rendering.list.render(.init(isOrdered: false, children: childActions))
     }
 
     mutating func visitListItem(
-        _ listItem: SwiftMarkdown.ListItem
+        _ listItem: Markdown.Syntax.ListItem
     ) -> [Renderer.Document.Action] {
         var childActions: [Renderer.Document.Action] = []
         for child in listItem.children {
             childActions.append(contentsOf: visit(child))
         }
-        return rendering.listItem.render(.init(children: childActions))
+        return rendering.list.item.render(.init(children: childActions))
     }
 
     mutating func visitTable(
-        _ table: SwiftMarkdown.Table
+        _ table: Markdown.Syntax.Table
     ) -> [Renderer.Document.Action] {
         let headActions = render(
             tagName: "th",
@@ -258,8 +260,8 @@ extension Markdown.Rendering.Converter {
 
     private mutating func render(
         tagName: String,
-        cells: some Swift.Sequence<SwiftMarkdown.Table.Cell>,
-        columnAlignments: [SwiftMarkdown.Table.ColumnAlignment?]
+        cells: some Swift.Sequence<Markdown.Syntax.Table.Cell>,
+        columnAlignments: [Markdown.Syntax.Table.ColumnAlignment?]
     ) -> [Renderer.Document.Action] {
         var actions: [Renderer.Document.Action] = []
         var column = 0
@@ -295,37 +297,37 @@ extension Markdown.Rendering.Converter {
     }
 
     mutating func visitLineBreak(
-        _ lineBreak: SwiftMarkdown.LineBreak
+        _ lineBreak: Markdown.Syntax.LineBreak
     ) -> [Renderer.Document.Action] {
-        rendering.lineBreak.render()
+        rendering.break.line.render()
     }
 
     mutating func visitSoftBreak(
-        _ softBreak: SwiftMarkdown.SoftBreak
+        _ softBreak: Markdown.Syntax.SoftBreak
     ) -> [Renderer.Document.Action] {
-        rendering.softBreak.render()
+        rendering.break.soft.render()
     }
 
     mutating func visitThematicBreak(
-        _ thematicBreak: SwiftMarkdown.ThematicBreak
+        _ thematicBreak: Markdown.Syntax.ThematicBreak
     ) -> [Renderer.Document.Action] {
-        rendering.thematicBreak.render()
+        rendering.break.thematic.render()
     }
 
     mutating func visitHTMLBlock(
-        _ html: SwiftMarkdown.HTMLBlock
+        _ html: Markdown.Syntax.HTMLBlock
     ) -> [Renderer.Document.Action] {
         [.raw(html.rawHTML.utf8.map { .init(bitPattern: $0) })]
     }
 
     mutating func visitInlineHTML(
-        _ inlineHTML: SwiftMarkdown.InlineHTML
+        _ inlineHTML: Markdown.Syntax.InlineHTML
     ) -> [Renderer.Document.Action] {
         [.raw(inlineHTML.rawHTML.utf8.map { .init(bitPattern: $0) })]
     }
 
     mutating func visitBlockDirective(
-        _ blockDirective: SwiftMarkdown.BlockDirective
+        _ blockDirective: Markdown.Syntax.BlockDirective
     ) -> [Renderer.Document.Action] {
 
         if blockDirective.name == "T" {
@@ -335,13 +337,13 @@ extension Markdown.Rendering.Converter {
                 .split(separator: ", ")
 
             if let segment = segments.first {
-                let timestamp = Timestamp(
+                let timestamp = Markdown.Timestamp(
                     format: String(segment),
                     speaker: segments.dropFirst().first.map { String($0) }
                 )
                 currentTimestamp = timestamp
                 if let currentSection {
-                    tableOfContents.append(
+                    sections.append(
                         Markdown.Section(
                             title: currentSection.title,
                             id: currentSection.id,
@@ -397,7 +399,7 @@ extension Markdown.Rendering.Converter {
     }
 
     private func parseArguments(
-        from block: SwiftMarkdown.BlockDirective
+        from block: Markdown.Syntax.BlockDirective
     ) -> [String: String] {
         var result: [String: String] = [:]
         let text = block.argumentText.segments.map(\.trimmedText).joined()
@@ -435,7 +437,7 @@ extension Markdown.Rendering.Converter {
     }
 }
 
-extension SwiftMarkdown.Table.ColumnAlignment {
+extension Markdown.Syntax.Table.ColumnAlignment {
     fileprivate var attributeValue: String {
         switch self {
         case .center: "center"

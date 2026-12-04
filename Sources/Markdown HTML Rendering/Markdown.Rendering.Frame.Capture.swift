@@ -6,7 +6,7 @@ import Renderer
 import Renderer_Document
 
 extension Markdown.Rendering.Frame {
-    struct CaptureState {
+    struct Capture {
         var actions: [Renderer::Renderer.Document.Action] = []
         var childrenIndex: Int? = nil
     }

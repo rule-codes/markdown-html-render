@@ -16,7 +16,7 @@ extension Markdown.Diagnostic {
 }
 
 extension Markdown.Diagnostic.Level {
-    init?(aside: SwiftMarkdown.Aside) {
+    init?(aside: Markdown.Syntax.Aside) {
         switch aside.kind.rawValue {
         case "Error": self = .error
         case "Expected Failure": self = .knownIssue

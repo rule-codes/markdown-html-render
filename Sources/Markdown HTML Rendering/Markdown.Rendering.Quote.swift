@@ -6,7 +6,7 @@ import HTML_Rendering
 import Layout
 
 extension Markdown.Rendering {
-    public struct BlockQuote: Sendable {
+    public struct Quote: Sendable {
         public var render: @Sendable (Input) -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable (Input) -> [Renderer.Document.Action]) {
@@ -15,32 +15,7 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.BlockQuote {
-    public struct Input: Sendable {
-        public let kind: String
-        public let children: [Markdown.Rendering.Action]
-        public let isDiagnostic: Bool
-        public let diagnosticLevel: Markdown.Diagnostic.Level?
-        /// The configured colours for block quotes, looked up by `kind`.
-        public let style: Markdown.Configuration.Style.BlockQuoteStyle
-
-        public init(
-            kind: String,
-            children: [Markdown.Rendering.Action],
-            isDiagnostic: Bool,
-            diagnosticLevel: Markdown.Diagnostic.Level?,
-            style: Markdown.Configuration.Style.BlockQuoteStyle = .default
-        ) {
-            self.kind = kind
-            self.children = children
-            self.isDiagnostic = isDiagnostic
-            self.diagnosticLevel = diagnosticLevel
-            self.style = style
-        }
-    }
-}
-
-extension Markdown.Rendering.BlockQuote {
+extension Markdown.Rendering.Quote {
     public static var `default`: Self {
         .init { input in
             guard let level = input.diagnosticLevel else {
@@ -76,4 +51,9 @@ extension Markdown.Rendering.BlockQuote {
             }
         }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.Quote")
+    public typealias BlockQuote = Markdown.Rendering.Quote
 }

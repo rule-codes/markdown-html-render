@@ -2,8 +2,8 @@ import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
 
-extension Markdown.Rendering {
-    public struct CodeBlock: Sendable {
+extension Markdown.Rendering.Code {
+    public struct Block: Sendable {
         public var render: @Sendable (Input) -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable (Input) -> [Renderer.Document.Action]) {
@@ -12,25 +12,7 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.CodeBlock {
-    public struct Input: Sendable {
-        // swift-linter:disable:next raw concept
-        // REASON: a code block's programming-language name from the info string, such as swift; IETF.RFC.`5646`.Tag is a human language and refuses or misreads it, and no owner names programming languages.
-        public let language: String?
-        public let code: String
-        public let highlightLines: String?
-
-        // swift-linter:disable:next raw concept
-        // REASON: a code block's programming-language name from the info string, such as swift; IETF.RFC.`5646`.Tag is a human language and refuses or misreads it, and no owner names programming languages.
-        public init(language: String?, code: String, highlightLines: String?) {
-            self.language = language
-            self.code = code
-            self.highlightLines = highlightLines
-        }
-    }
-}
-
-extension Markdown.Rendering.CodeBlock {
+extension Markdown.Rendering.Code.Block {
     private static let preFrame = Markdown.Rendering.Frame {
         WHATWG.HTML.PreformattedText.Element {
             Markdown.Rendering.Frame.Placeholder()
@@ -64,4 +46,9 @@ extension Markdown.Rendering.CodeBlock {
             return preFrame.applying(children: inner, attributes: attributes)
         }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.Code.Block")
+    public typealias CodeBlock = Markdown.Rendering.Code.Block
 }

@@ -58,14 +58,14 @@ extension Markdown {
         _ view: borrowing Self,
         context: inout Renderer::Renderer.Document.Context
     ) {
-        let document = SwiftMarkdown.Document(
+        let document = Markdown.Syntax.Document(
             parsing: view.markdownString,
             options: .parseBlockDirectives
         )
 
         var converter = Rendering.Converter(
-            rendering: view.rendering,
             configuration: view.configuration,
+            rendering: view.rendering,
             previewOnly: view.previewOnly
         )
         let contentActions = converter.visit(document)
@@ -76,41 +76,35 @@ extension Markdown {
 }
 
 extension Markdown {
+    /// The sections of the markdown, one for each heading that a timestamp follows, in order.
+    public static func sections(
+        in markdown: String,
+        rendering: Rendering = .default,
+        configuration: Configuration = .default
+    ) -> [Section] {
+        var converter = Rendering.Converter(
+            configuration: configuration,
+            rendering: rendering,
+            previewOnly: false
+        )
+        _ = converter.visit(
+            Markdown.Syntax.Document(parsing: markdown, options: .parseBlockDirectives)
+        )
+        return converter.sections
+    }
+}
+
+extension Markdown {
+    @available(
+        *,
+        deprecated,
+        message: "rewrite: Markdown.sections(in: $0, rendering: $2, configuration: $1)"
+    )
     public static func tableOfContents(
         from markdown: String,
         configuration: Configuration = .default,
         rendering: Rendering = .default
     ) -> [Section] {
-        var converter = Rendering.Converter(
-            rendering: rendering,
-            configuration: configuration,
-            previewOnly: false
-        )
-        _ = converter.visit(
-            SwiftMarkdown.Document(parsing: markdown, options: .parseBlockDirectives)
-        )
-        return converter.tableOfContents
-    }
-}
-
-extension Markdown {
-    public struct Section {
-        public let title: String
-        public let id: String
-        public let level: Int
-        public let timestamp: Timestamp?
-
-        public init(title: String, id: String, level: Int, timestamp: Timestamp?) {
-            self.title = title
-            self.id = id
-            self.level = level
-            self.timestamp = timestamp
-        }
-    }
-}
-
-extension Markdown.Section {
-    public var anchor: String {
-        "#\(id)"
+        sections(in: markdown, rendering: rendering, configuration: configuration)
     }
 }

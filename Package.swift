@@ -19,6 +19,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/css", branch: "main"),
+        .package(url: "https://github.com/rule-codes/css-html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/css-html-layout-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/layout", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-markdown.git", from: "0.4.0"),
@@ -29,20 +30,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "SwiftMarkdown",
-            dependencies: [
-                .product(name: "Markdown", package: "swift-markdown")
-            ]
-        ),
-        .target(
             name: "Markdown HTML Rendering",
             dependencies: [
                 .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS Theming", package: "css"),
                 .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
                 .product(name: "Layout", package: "layout"),
-                .target(name: "SwiftMarkdown"),
+                .product(name: "Markdown", package: "swift-markdown"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Renderer Document", package: "renderer"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
@@ -58,7 +55,8 @@ let package = Package(
         .testTarget(
             name: "Markdown HTML Rendering Tests",
             dependencies: [
-                .target(name: "Markdown HTML Rendering")
+                .target(name: "Markdown HTML Rendering"),
+                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
             ],
             path: "Tests/Markdown HTML Rendering Tests"
         ),

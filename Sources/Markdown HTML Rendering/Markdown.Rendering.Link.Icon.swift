@@ -1,6 +1,8 @@
-struct LinkIcon: WHATWG.HTML.View, Sendable {}
+extension Markdown.Rendering.Link {
+    struct Icon: WHATWG.HTML.View, Sendable {}
+}
 
-extension LinkIcon {
+extension Markdown.Rendering.Link.Icon {
     var body: some WHATWG.HTML.View {
         WHATWG.HTML.Raw(
             """

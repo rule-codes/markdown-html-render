@@ -2,8 +2,8 @@ import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Rendering
 
-extension Markdown.Rendering {
-    public struct ThematicBreak: Sendable {
+extension Markdown.Rendering.Break {
+    public struct Thematic: Sendable {
         public var render: @Sendable () -> [Renderer.Document.Action]
 
         public init(render: @escaping @Sendable () -> [Renderer.Document.Action]) {
@@ -12,7 +12,7 @@ extension Markdown.Rendering {
     }
 }
 
-extension Markdown.Rendering.ThematicBreak {
+extension Markdown.Rendering.Break.Thematic {
     private static let cached = Markdown.Rendering.capture {
         WHATWG.HTML.ContentDivision.Element {
             WHATWG.HTML.ThematicBreak.Element()
@@ -31,4 +31,9 @@ extension Markdown.Rendering.ThematicBreak {
     public static var `default`: Self {
         .init { cached }
     }
+}
+
+extension Markdown.Rendering {
+    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Thematic")
+    public typealias ThematicBreak = Markdown.Rendering.Break.Thematic
 }

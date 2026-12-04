@@ -6,11 +6,11 @@ extension Markdown.Configuration.Style {
 
     public struct Icons: Sendable {
         public var link: @Sendable () -> WHATWG.HTML.AnyView
-        public var diagnostic: @Sendable (DiagnosticIconKind) -> WHATWG.HTML.AnyView
+        public var diagnostic: @Sendable (Markdown.Diagnostic.Icon.Kind) -> WHATWG.HTML.AnyView
 
         public init(
             link: @escaping @Sendable () -> WHATWG.HTML.AnyView,
-            diagnostic: @escaping @Sendable (DiagnosticIconKind) -> WHATWG.HTML.AnyView
+            diagnostic: @escaping @Sendable (Markdown.Diagnostic.Icon.Kind) -> WHATWG.HTML.AnyView
         ) {
             self.link = link
             self.diagnostic = diagnostic
@@ -24,7 +24,7 @@ extension Markdown.Configuration.Style.Icons {
         .init(
             link: {
                 WHATWG.HTML.AnyView {
-                    LinkIcon()
+                    Markdown.Rendering.Link.Icon()
                 }
             },
             diagnostic: { kind in
@@ -43,4 +43,9 @@ extension Markdown.Configuration.Style.Icons {
             }
         )
     }
+}
+
+extension Markdown.Configuration.Style.Icons {
+    @available(*, deprecated, renamed: "Markdown.Diagnostic.Icon.Kind")
+    public typealias DiagnosticIconKind = Markdown.Diagnostic.Icon.Kind
 }

@@ -106,18 +106,14 @@ extension `Markdown Tests`.Test.Unit {
         }
 
         @Test
-        func `buildFinalResultWithParagraphs filters empty and double-spaces`() {
-            let result = Markdown.Builder.buildFinalResultWithParagraphs(
-                ["# Title", "", "Content"]
-            )
+        func `join paragraphs filters empty and double-spaces`() {
+            let result = Markdown.Builder.join(paragraphs: ["# Title", "", "Content"])
             #expect(result == "# Title\n\nContent")
         }
 
         @Test
-        func `processMarkdownSections handles blank line separation`() {
-            let result = Markdown.Builder.processMarkdownSections(
-                ["# Title", "", "Paragraph 1", "Paragraph 2"]
-            )
+        func `join sections handles blank line separation`() {
+            let result = Markdown.Builder.join(sections: ["# Title", "", "Paragraph 1", "Paragraph 2"])
             #expect(result == "# Title\n\nParagraph 1\nParagraph 2")
         }
     }

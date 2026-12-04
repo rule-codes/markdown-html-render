@@ -5,8 +5,14 @@ import HTML_Rendering
 extension Markdown.Rendering {
     public struct List: Sendable {
         public var render: @Sendable (Input) -> [Renderer.Document.Action]
+        /// The renderer of each item of the list.
+        public var item: Item
 
-        public init(render: @escaping @Sendable (Input) -> [Renderer.Document.Action]) {
+        public init(
+            item: Item = .default,
+            render: @escaping @Sendable (Input) -> [Renderer.Document.Action]
+        ) {
+            self.item = item
             self.render = render
         }
     }
@@ -35,10 +41,21 @@ extension Markdown.Rendering.List {
         .marginBottom(W3C.CSS.MarginBottom.zero)
     }
 
+    /// Renders an ordered list as `ol` and an unordered list as `ul`, by ``Input/isOrdered``.
+    public static var `default`: Self {
+        .init { input in
+            (input.isOrdered ? orderedFrame : unorderedFrame).applying(children: input.children)
+        }
+    }
+}
+
+extension Markdown.Rendering.List {
+    @available(*, deprecated, renamed: "default")
     public static var defaultOrdered: Self {
         .init { input in orderedFrame.applying(children: input.children) }
     }
 
+    @available(*, deprecated, renamed: "default")
     public static var defaultUnordered: Self {
         .init { input in unorderedFrame.applying(children: input.children) }
     }
