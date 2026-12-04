@@ -83,7 +83,7 @@ extension Markdown.Rendering {
     @available(
         *,
         deprecated,
-        message: "rewrite: orderedList: and unorderedList: become one list:, and thematicBreak:, lineBreak: and softBreak: become break: .init(line:soft:thematic:)"
+        message: "orderedList: and unorderedList: are one list:, listItem: is its item:, and thematicBreak:, lineBreak: and softBreak: are break: .init(line:soft:thematic:)"
     )
     @_disfavoredOverload
     public init(
@@ -126,7 +126,7 @@ extension Markdown.Rendering {
         )
     }
 
-    @available(*, deprecated, message: "rewrite: list, which renders ordered and unordered lists")
+    @available(*, deprecated, message: "one list renders ordered and unordered lists; List.Input.isOrdered tells them apart")
     public var orderedList: List {
         get { list }
         set {
@@ -137,7 +137,7 @@ extension Markdown.Rendering {
         }
     }
 
-    @available(*, deprecated, message: "rewrite: list, which renders ordered and unordered lists")
+    @available(*, deprecated, message: "one list renders ordered and unordered lists; List.Input.isOrdered tells them apart")
     public var unorderedList: List {
         get { list }
         set {
