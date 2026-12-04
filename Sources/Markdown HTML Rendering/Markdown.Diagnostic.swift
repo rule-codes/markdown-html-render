@@ -25,7 +25,7 @@ extension Markdown.Diagnostic {
                     }
                     .css
                     .inlineStyle(
-                        Filter.property,
+                        W3C.CSS.Filter.property,
                         """
                         drop-shadow(1px 0 0 white) \
                         drop-shadow(-1px 0 0 white) \
@@ -38,7 +38,7 @@ extension Markdown.Diagnostic {
                 .css
                 .color(self.level.iconColor)
                 .backgroundColor(self.level.backgroundColor)
-                .padding(Padding.sides(top: .px(8), right: .px(8), bottom: .px(7), left: .px(8)))
+                .padding(W3C.CSS.Padding.sides(top: .px(8), right: .px(8), bottom: .px(7), left: .px(8)))
 
                 WHATWG.HTML.ContentDivision.Element {
                     VStack(spacing: 0.5.rem) {
@@ -59,7 +59,7 @@ extension Markdown.Diagnostic {
                 style: .solid,
                 color: self.level.backgroundColor.opacity(0.27)
             )
-            .overflow(Overflow.hidden)
+            .overflow(W3C.CSS.Overflow.hidden)
         }
         .css
         .inlineStyle(

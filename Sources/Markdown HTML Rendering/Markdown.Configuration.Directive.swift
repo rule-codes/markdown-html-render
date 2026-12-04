@@ -30,7 +30,7 @@ extension Markdown.Configuration.Directives {
                                 directive.children
                             }
                             .css
-                            .margin(Margin.sides(vertical: .rem(0.5), horizontal: .zero))
+                            .margin(W3C.CSS.Margin.sides(vertical: .rem(0.5), horizontal: .zero))
                         }
                     }
                 )
@@ -51,7 +51,7 @@ extension Markdown.Configuration.Directives {
                         .attribute("playsinline")
                         .css
                         .objectFit(.cover)
-                        .marginBottom(MarginBottom.rem(1))
+                        .marginBottom(W3C.CSS.MarginBottom.rem(1))
                     }
                 )
 

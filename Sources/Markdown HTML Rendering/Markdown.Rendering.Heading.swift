@@ -42,8 +42,8 @@ extension Markdown.Rendering.Heading {
             .css
             .display(.block)
             .position(.relative)
-            .top(Top.em(-5))
-            .desktop { $0.top(Top.em(-0.5)) }
+            .top(W3C.CSS.Top.em(-5))
+            .desktop { $0.top(W3C.CSS.Top.em(-0.5)) }
             .visibility(.hidden)
     }
 
@@ -52,11 +52,11 @@ extension Markdown.Rendering.Heading {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css
-        .marginLeft(MarginLeft.rem(-2.25))
-        .paddingLeft(PaddingLeft.rem(2.25))
+        .marginLeft(W3C.CSS.MarginLeft.rem(-2.25))
+        .paddingLeft(W3C.CSS.PaddingLeft.rem(2.25))
         .desktop {
-            $0.marginLeft(MarginLeft.rem(-2.5))
-                .paddingLeft(PaddingLeft.rem(2.5))
+            $0.marginLeft(W3C.CSS.MarginLeft.rem(-2.5))
+                .paddingLeft(W3C.CSS.PaddingLeft.rem(2.5))
         }
         .position(.relative)
     }
@@ -67,12 +67,12 @@ extension Markdown.Rendering.Heading {
         }
         .css
         .color(.branding.accent)
-        .display(Display.none)
+        .display(W3C.CSS.Display.none)
         .selector("article div:hover > * >") { $0.display(.initial) }
-        .left(Left.zero)
+        .left(W3C.CSS.Left.zero)
         .position(.absolute)
-        .mobile { $0.top(Top.px(2)) }
-        .width(Width.rem(2.5))
+        .mobile { $0.top(W3C.CSS.Top.px(2)) }
+        .width(W3C.CSS.Width.rem(2.5))
     }
 
     private static let headingColorTemplate: [Renderer.Document.Action] = {

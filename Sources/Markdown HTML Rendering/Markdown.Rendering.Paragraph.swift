@@ -29,8 +29,8 @@ extension Markdown.Rendering.Paragraph {
         }
         .css
         .lineHeight(1.5)
-        .padding(Padding.zero)
-        .margin(Margin.zero)
+        .padding(W3C.CSS.Padding.zero)
+        .margin(W3C.CSS.Margin.zero)
     }
 
     public static var `default`: Self {

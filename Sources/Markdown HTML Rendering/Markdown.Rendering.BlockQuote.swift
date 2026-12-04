@@ -60,9 +60,9 @@ extension Markdown.Rendering.BlockQuote {
                     .color(DarkModeColor.offBlack)
                     .backgroundColor(style.backgroundColor)
                     .border(width: .px(2), style: .solid, color: style.borderColor)
-                    .borderRadius(BorderRadius.uniform(.px(6)))
-                    .margin(Margin.sides(vertical: .rem(0.5), horizontal: .zero))
-                    .padding(Padding.sides(vertical: .rem(1), horizontal: .rem(1.5)))
+                    .borderRadius(W3C.CSS.BorderRadius.uniform(.px(6)))
+                    .margin(W3C.CSS.Margin.sides(vertical: .rem(0.5), horizontal: .zero))
+                    .padding(W3C.CSS.Padding.sides(vertical: .rem(1), horizontal: .rem(1.5)))
                 }
             }
             return Markdown.Rendering.capture {
@@ -70,8 +70,8 @@ extension Markdown.Rendering.BlockQuote {
                     Markdown.Rendering.Replay(actions: input.children)
                 }
                 .css
-                .paddingLeft(PaddingLeft.rem(1))
-                .paddingRight(PaddingRight.rem(1))
+                .paddingLeft(W3C.CSS.PaddingLeft.rem(1))
+                .paddingRight(W3C.CSS.PaddingRight.rem(1))
             }
         }
     }

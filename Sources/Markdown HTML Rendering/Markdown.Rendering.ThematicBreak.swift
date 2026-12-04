@@ -17,15 +17,15 @@ extension Markdown.Rendering.ThematicBreak {
         WHATWG.HTML.ContentDivision.Element {
             WHATWG.HTML.ThematicBreak.Element()
                 .css
-                .borderRight(BorderRight.none)
-                .borderBottom(BorderBottom.none)
-                .borderLeft(BorderLeft.none)
+                .borderRight(W3C.CSS.BorderRight.none)
+                .borderBottom(W3C.CSS.BorderBottom.none)
+                .borderLeft(W3C.CSS.BorderLeft.none)
                 .borderTop(.init(width: .px(1), style: .solid, color: .gray500))
-                .margin(Margin.sides(vertical: .zero, horizontal: .percent(30)))
+                .margin(W3C.CSS.Margin.sides(vertical: .zero, horizontal: .percent(30)))
         }
         .css
-        .marginTop(MarginTop.rem(1))
-        .marginBottom(MarginBottom.rem(2))
+        .marginTop(W3C.CSS.MarginTop.rem(1))
+        .marginBottom(W3C.CSS.MarginBottom.rem(2))
     }
 
     public static var `default`: Self {

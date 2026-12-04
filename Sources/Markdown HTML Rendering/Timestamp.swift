@@ -42,12 +42,12 @@ extension Timestamp {
                 }
                 .css
                 .color(DarkModeColor.gray500)
-                .fontSize(FontSize.rem(0.875))
+                .fontSize(W3C.CSS.FontSize.rem(0.875))
                 .inlineStyle("text-transform", "uppercase")
                 .desktop {
                     $0.lineHeight(1)
                         .position(.relative)
-                        .top(Top.rem(0.5))
+                        .top(W3C.CSS.Top.rem(0.5))
                 }
             }
 
@@ -63,23 +63,23 @@ extension Timestamp {
                 }
                 .id(id)
                 .css
-                .fontSize(FontSize.small)
-                .textDecoration(TextDecoration.none)
+                .fontSize(W3C.CSS.FontSize.small)
+                .textDecoration(W3C.CSS.TextDecoration.none)
                 .inlineStyle("font-variant-numeric", "tabular-nums")
                 .desktop {
-                    $0.marginLeft(MarginLeft.rem(-4))
+                    $0.marginLeft(W3C.CSS.MarginLeft.rem(-4))
                         .lineHeight(3)
                         .position(.absolute)
                         .textAlign(.right)
-                        .width(Width.rem(3.25))
+                        .width(W3C.CSS.Width.rem(3.25))
                 }
             }
         }
         .css
         .mobile {
-            $0.display(Display.flex)
-                .flexDirection(FlexDirection.columnReverse)
-                .rowGap(RowGap.length(.rem(0.5)))
+            $0.display(W3C.CSS.Display.flex)
+                .flexDirection(W3C.CSS.FlexDirection.columnReverse)
+                .rowGap(W3C.CSS.RowGap.length(.rem(0.5)))
         }
     }
 }

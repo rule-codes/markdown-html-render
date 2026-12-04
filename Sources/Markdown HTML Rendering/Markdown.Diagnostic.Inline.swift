@@ -39,7 +39,7 @@ extension Markdown.Diagnostic.Inline {
                 .color(level.iconColor)
                 .backgroundColor(level.backgroundColor)
                 .padding(
-                    Padding.sides(top: .px(4), right: .px(10), bottom: .px(3), left: .px(10))
+                    W3C.CSS.Padding.sides(top: .px(4), right: .px(10), bottom: .px(3), left: .px(10))
                 )
 
                 WHATWG.HTML.ContentDivision.Element {
@@ -54,17 +54,17 @@ extension Markdown.Diagnostic.Inline {
                 .maxWidth(.px(500))
                 .flexGrow(1)
                 .flexShrink(1)
-                .flexBasis(FlexBasis.auto)
+                .flexBasis(W3C.CSS.FlexBasis.auto)
                 .padding(
-                    Padding.sides(top: .px(3), right: .px(30), bottom: .px(3), left: .px(8))
+                    W3C.CSS.Padding.sides(top: .px(3), right: .px(30), bottom: .px(3), left: .px(8))
                 )
                 .inlineStyle("text-overflow", "ellipsis")
-                .overflow(Overflow.hidden)
+                .overflow(W3C.CSS.Overflow.hidden)
                 .inlineStyle("white-space", "nowrap")
             }
             .css
             .inlineStyle("border-radius", "3px 0 0 3px")
-            .overflow(Overflow.hidden)
+            .overflow(W3C.CSS.Overflow.hidden)
         }
     }
 }

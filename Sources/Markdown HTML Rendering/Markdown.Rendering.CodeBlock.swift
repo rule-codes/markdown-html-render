@@ -37,11 +37,11 @@ extension Markdown.Rendering.CodeBlock {
         }
         .css
         .color(DarkModeColor.text.primary)
-        .margin(Margin.zero)
-        .marginBottom(MarginBottom.rem(0.5))
-        .overflowX(OverflowX.auto)
-        .padding(Padding.sides(vertical: .rem(1), horizontal: .rem(1.5)))
-        .borderRadius(BorderRadius.px(6))
+        .margin(W3C.CSS.Margin.zero)
+        .marginBottom(W3C.CSS.MarginBottom.rem(0.5))
+        .overflowX(W3C.CSS.OverflowX.auto)
+        .padding(W3C.CSS.Padding.sides(vertical: .rem(1), horizontal: .rem(1.5)))
+        .borderRadius(W3C.CSS.BorderRadius.px(6))
     }
 
     public static var `default`: Self {

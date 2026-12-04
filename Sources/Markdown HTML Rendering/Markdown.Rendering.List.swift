@@ -30,9 +30,9 @@ extension Markdown.Rendering.List {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css
-        .display(Display.flex)
-        .flexDirection(FlexDirection.column)
-        .rowGap(RowGap.length(.rem(0.5)))
+        .display(W3C.CSS.Display.flex)
+        .flexDirection(W3C.CSS.FlexDirection.column)
+        .rowGap(W3C.CSS.RowGap.length(.rem(0.5)))
     }
 
     private static let unorderedFrame = Markdown.Rendering.Frame {
@@ -40,11 +40,11 @@ extension Markdown.Rendering.List {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css
-        .display(Display.flex)
-        .flexDirection(FlexDirection.column)
-        .rowGap(RowGap.length(.rem(0.5)))
-        .marginTop(MarginTop.zero)
-        .marginBottom(MarginBottom.zero)
+        .display(W3C.CSS.Display.flex)
+        .flexDirection(W3C.CSS.FlexDirection.column)
+        .rowGap(W3C.CSS.RowGap.length(.rem(0.5)))
+        .marginTop(W3C.CSS.MarginTop.zero)
+        .marginBottom(W3C.CSS.MarginBottom.zero)
     }
 
     public static var defaultOrdered: Self {

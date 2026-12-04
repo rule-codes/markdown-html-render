@@ -39,11 +39,11 @@ extension Markdown.Rendering.Image {
                             alt: .init(value: input.alt ?? "")
                         )
                         .css
-                        .marginTop(MarginTop.zero)
-                        .marginBottom(MarginBottom.zero)
-                        .marginLeft(MarginLeft.rem(1))
-                        .marginRight(MarginRight.rem(1))
-                        .borderRadius(BorderRadius.uniform(.px(6)))
+                        .marginTop(W3C.CSS.MarginTop.zero)
+                        .marginBottom(W3C.CSS.MarginBottom.zero)
+                        .marginLeft(W3C.CSS.MarginLeft.rem(1))
+                        .marginRight(W3C.CSS.MarginRight.rem(1))
+                        .borderRadius(W3C.CSS.BorderRadius.uniform(.px(6)))
                     }
                 }
             }
