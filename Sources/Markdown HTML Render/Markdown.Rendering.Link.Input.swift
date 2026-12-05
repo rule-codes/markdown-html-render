@@ -1,5 +1,5 @@
 import CSS_HTML_Rendering
-import HTML_Rendering
+import HTML_Render
 
 extension Markdown.Rendering.Link {
     public struct Input: Sendable {

@@ -78,7 +78,7 @@ extension `Performance Tests` {
 
         @Test(.timed(iterations: 20, warmup: 2))
         func `full action pipeline - 100 sections`() {
-            let state = Ownership.Mutable(HTML_Rendering_Core.HTML.Context())
+            let state = Ownership.Mutable(HTML_Render.HTML.Context())
             var context = Renderer.Document.Context.html(state: state)
             let view = Markdown_HTML_Render::Markdown { bookChapter }
             Markdown_HTML_Render::Markdown._render(view, context: &context)
@@ -105,7 +105,7 @@ extension `Performance Tests` {
         )
         func `full action pipeline - 500 sections`() {
             let content = generateBook(sections: 500)
-            let state = Ownership.Mutable(HTML_Rendering_Core.HTML.Context())
+            let state = Ownership.Mutable(HTML_Render.HTML.Context())
             var context = Renderer.Document.Context.html(state: state)
             let view = Markdown_HTML_Render::Markdown { content }
             Markdown_HTML_Render::Markdown._render(view, context: &context)

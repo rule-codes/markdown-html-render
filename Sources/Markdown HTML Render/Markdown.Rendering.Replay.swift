@@ -1,4 +1,4 @@
-@_spi(DynamicHTML) import HTML_Rendering_Core
+@_spi(DynamicHTML) import HTML_Render
 import Renderer
 import Renderer_Document
 

@@ -1,4 +1,4 @@
-import HTML_Rendering
+import HTML_Render
 
 extension Markdown {
     @resultBuilder

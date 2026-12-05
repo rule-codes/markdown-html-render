@@ -1,4 +1,4 @@
-import HTML_Rendering_Core_Test_Support
+import HTML_Render_Test_Support
 import Markdown_HTML_Render
 import Testing
 

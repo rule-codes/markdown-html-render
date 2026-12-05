@@ -1,6 +1,6 @@
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
+import HTML_Render
 
 extension Markdown.Diagnostic {
 
@@ -32,19 +32,19 @@ extension Markdown.Diagnostic.Level {
     public static let error = Self(
         icon: .error,
         iconColor: .text.error,
-        highlightColor: .background.errorMuted,
+        highlightColor: .background.muted.error,
         underlineColor: .border.error,
         backgroundColor: .background.error,
-        detailBackgroundColor: .background.errorMuted,
+        detailBackgroundColor: .background.muted.error,
         buttonBackgroundColor: .background.tertiary
     )
 
     public static let issue = Self(
         icon: .failure,
         iconColor: .text.error,
-        highlightColor: .background.errorMuted,
+        highlightColor: .background.muted.error,
         backgroundColor: .background.error,
-        detailBackgroundColor: .background.errorMuted,
+        detailBackgroundColor: .background.muted.error,
         buttonBackgroundColor: .background.tertiary
     )
 
@@ -60,19 +60,19 @@ extension Markdown.Diagnostic.Level {
     public static let runtimeWarning = Self(
         icon: .warning,
         iconColor: .purple,
-        highlightColor: .background.infoMuted,
+        highlightColor: .background.muted.info,
         backgroundColor: .background.info,
-        detailBackgroundColor: .background.infoMuted,
+        detailBackgroundColor: .background.muted.info,
         buttonBackgroundColor: .background.tertiary
     )
 
     public static let warning = Self(
         icon: .warning,
         iconColor: .yellow,
-        highlightColor: .background.warningMuted,
+        highlightColor: .background.muted.warning,
         underlineColor: .border.warning,
         backgroundColor: .background.warning,
-        detailBackgroundColor: .background.warningMuted,
+        detailBackgroundColor: .background.muted.warning,
         buttonBackgroundColor: .background.tertiary
     )
 }

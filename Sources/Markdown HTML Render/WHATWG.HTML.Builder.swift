@@ -1,4 +1,4 @@
-import HTML_Rendering_Core
+import HTML_Render
 
 extension WHATWG.HTML.Builder {
     @_disfavoredOverload

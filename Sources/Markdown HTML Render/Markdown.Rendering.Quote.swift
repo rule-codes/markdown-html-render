@@ -1,8 +1,7 @@
 import CSS_HTML_Layout_Render
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
-@_spi(DynamicHTML) import HTML_Rendering_Core
+import HTML_Render
 import Layout
 
 extension Markdown.Rendering {
@@ -33,7 +32,7 @@ extension Markdown.Rendering.Quote {
                         }
                     }
                     .css
-                    .color(DarkModeColor.offBlack)
+                    .color(DarkModeColor.off.black)
                     .backgroundColor(style.backgroundColor)
                     .border(width: .px(2), style: .solid, color: style.borderColor)
                     .borderRadius(W3C.CSS.BorderRadius.uniform(.px(6)))

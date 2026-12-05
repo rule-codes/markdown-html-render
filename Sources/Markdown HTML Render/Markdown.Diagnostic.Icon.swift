@@ -1,6 +1,6 @@
 import CSS_HTML_Rendering
 import CSS_Theming
-public import HTML_Rendering
+public import HTML_Render
 
 extension Markdown.Diagnostic {
     public struct Icon: WHATWG.HTML.View, Sendable {

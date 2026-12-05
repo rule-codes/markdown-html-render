@@ -32,8 +32,7 @@ let package = Package(
         .target(
             name: "Markdown HTML Render",
             dependencies: [
-                .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "CSS", package: "css"),
                 .product(name: "CSS Theming", package: "css"),
@@ -56,7 +55,7 @@ let package = Package(
             name: "Markdown HTML Render Tests",
             dependencies: [
                 .target(name: "Markdown HTML Render"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+                .product(name: "HTML Render Test Support", package: "html-render"),
             ],
             path: "Tests/Markdown HTML Render Tests"
         ),

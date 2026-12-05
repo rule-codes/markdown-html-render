@@ -1,6 +1,6 @@
 #if canImport(SwiftUI) && (os(macOS) || os(iOS))
     import SwiftUI
-    import HTML_Rendering_Core
+    import HTML_Render
     @testable import Markdown_HTML_Render
 
     #Preview("Heading") {

@@ -1,7 +1,6 @@
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
-@_spi(DynamicHTML) import HTML_Rendering_Core
+import HTML_Render
 import Ownership
 public import Renderer
 public import Renderer_Document

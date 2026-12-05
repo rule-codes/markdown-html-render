@@ -1,7 +1,7 @@
 import CSS_HTML_Layout_Render
 import CSS_HTML_Rendering
 import CSS_Theming
-public import HTML_Rendering
+public import HTML_Render
 import Layout
 
 extension Markdown {

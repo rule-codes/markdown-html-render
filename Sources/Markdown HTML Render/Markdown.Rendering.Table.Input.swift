@@ -1,4 +1,4 @@
-import HTML_Rendering
+import HTML_Render
 
 extension Markdown.Rendering.Table {
     public struct Input: Sendable {

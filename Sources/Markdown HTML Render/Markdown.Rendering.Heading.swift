@@ -1,7 +1,6 @@
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
-@_spi(DynamicHTML) import HTML_Rendering_Core
+import HTML_Render
 
 extension Markdown.Rendering {
     public struct Heading: Sendable {
@@ -57,9 +56,9 @@ extension Markdown.Rendering.Heading {
     private static let headingColorTemplate: [Renderer.Document.Action] = {
 
         Markdown.Rendering.capture {
-            tag("h1") {}
+            WHATWG.HTML.Tag.Element(tag: "h1") { WHATWG.HTML.Empty() }
                 .css
-                .color(DarkModeColor.offBlack.withDarkColor(.offWhite))
+                .color(DarkModeColor.off.black)
         }.filter {
             switch $0 {
             case .push(.style), .pop(.style), .style: return true

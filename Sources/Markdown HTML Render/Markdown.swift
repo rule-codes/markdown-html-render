@@ -1,13 +1,12 @@
 import CSS_HTML_Layout_Render
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
-@_spi(DynamicHTML) public import HTML_Rendering_Core
+@_spi(DynamicHTML) public import HTML_Render
 import Layout
 import Renderer
 import Renderer_Document
 
-public struct Markdown: HTML_Rendering_Core::WHATWG.HTML.View {
+public struct Markdown: HTML_Render::WHATWG.HTML.View {
     let markdownString: String
     let configuration: Configuration
     let rendering: Rendering

@@ -1,6 +1,6 @@
 import CSS_HTML_Rendering
 import CSS_Theming
-import HTML_Rendering
+import HTML_Render
 
 extension Markdown.Rendering.Paragraph {
     public struct Input: Sendable {
