@@ -6,12 +6,12 @@ extension Markdown.Diagnostic {
 
     public struct Level: Sendable {
         var icon: Markdown.Diagnostic.Icon
-        var iconColor: DarkModeColor
-        var highlightColor: DarkModeColor
-        var underlineColor: DarkModeColor?
-        var backgroundColor: DarkModeColor
-        var detailBackgroundColor: DarkModeColor
-        var buttonBackgroundColor: DarkModeColor
+        var iconColor: CSS.Color
+        var highlightColor: CSS.Color
+        var underlineColor: CSS.Color?
+        var backgroundColor: CSS.Color
+        var detailBackgroundColor: CSS.Color
+        var buttonBackgroundColor: CSS.Color
     }
 }
 

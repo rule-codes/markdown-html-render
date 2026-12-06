@@ -47,7 +47,7 @@ extension Markdown.Timestamp {
                     WHATWG.HTML.Text(speaker)
                 }
                 .css
-                .color(DarkModeColor.gray500)
+                .color(CSS.Color.gray500)
                 .fontSize(W3C.CSS.FontSize.rem(0.875))
                 .inlineStyle("text-transform", "uppercase")
                 .desktop {
@@ -65,7 +65,7 @@ extension Markdown.Timestamp {
                     }
                     .attribute("data-timestamp", "\(duration)")
                     .css
-                    .color(DarkModeColor.gray800.withDarkColor(.gray300))
+                    .color(CSS.Color.gray800.withDarkColor(.gray300))
                 }
                 .id(id)
                 .css

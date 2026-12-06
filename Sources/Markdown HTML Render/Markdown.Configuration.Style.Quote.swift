@@ -7,13 +7,13 @@ extension Markdown.Configuration.Style {
     public struct Quote: Sendable {
         public var style:
             @Sendable (_ name: String) -> (
-                backgroundColor: DarkModeColor, borderColor: DarkModeColor
+                backgroundColor: CSS.Color, borderColor: CSS.Color
             )
 
         public init(
             _ style:
                 @escaping @Sendable (_ name: String) -> (
-                    backgroundColor: DarkModeColor, borderColor: DarkModeColor
+                    backgroundColor: CSS.Color, borderColor: CSS.Color
                 )
         ) {
             self.style = style
@@ -44,8 +44,8 @@ extension Markdown.Configuration.Style.Quote {
 
     public func adding(
         _ name: String,
-        backgroundColor: DarkModeColor,
-        borderColor: DarkModeColor
+        backgroundColor: CSS.Color,
+        borderColor: CSS.Color
     ) -> Self {
         Markdown.Configuration.Style.Quote { n in
             if n == name { return (backgroundColor: backgroundColor, borderColor: borderColor) }

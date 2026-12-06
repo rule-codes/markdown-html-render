@@ -58,7 +58,7 @@ extension Markdown.Rendering.Heading {
         Markdown.Rendering.capture {
             WHATWG.HTML.Tag.Element(tag: "h1") { WHATWG.HTML.Empty() }
                 .css
-                .color(DarkModeColor.off.black)
+                .color(CSS.Color.off.black)
         }.filter {
             switch $0 {
             case .push(.style), .pop(.style), .style: return true

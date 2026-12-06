@@ -18,7 +18,7 @@ extension Markdown.Rendering.Code.Block {
             Markdown.Rendering.Frame.Placeholder()
         }
         .css
-        .color(DarkModeColor.text.primary)
+        .color(CSS.Color.text.primary)
         .margin(W3C.CSS.Margin.zero)
         .marginBottom(W3C.CSS.MarginBottom.rem(0.5))
         .overflowX(W3C.CSS.OverflowX.auto)

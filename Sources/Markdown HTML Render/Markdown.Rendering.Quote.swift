@@ -32,7 +32,7 @@ extension Markdown.Rendering.Quote {
                         }
                     }
                     .css
-                    .color(DarkModeColor.off.black)
+                    .color(CSS.Color.off.black)
                     .backgroundColor(style.backgroundColor)
                     .border(width: .px(2), style: .solid, color: style.borderColor)
                     .borderRadius(W3C.CSS.BorderRadius.uniform(.px(6)))
