@@ -16,7 +16,7 @@ extension Markdown.Rendering.List {
 extension Markdown.Rendering.List.Item {
     private static let frame = Markdown.Rendering.Frame {
         WHATWG.HTML.ListItem.Element {
-            CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
+            CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.vertical(spacing: .rem(0.5)) {
                 Markdown.Rendering.Frame.Placeholder()
             }
         }

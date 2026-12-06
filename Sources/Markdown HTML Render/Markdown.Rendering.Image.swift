@@ -19,7 +19,7 @@ extension Markdown.Rendering.Image {
         .init { input in
             guard let source = input.source else { return [] }
             return Markdown.Rendering.capture {
-                CSS.HTML.Layout.Render.vertical(alignment: .center) {
+                CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.vertical(alignment: .center) {
                     WHATWG.HTML.Anchor.Element(href: .init(value: source)) {
                         WHATWG.HTML.Image.Element(
                             src: .init(value: source),

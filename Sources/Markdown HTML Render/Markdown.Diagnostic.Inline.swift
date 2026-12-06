@@ -18,8 +18,8 @@ extension Markdown.Diagnostic {
 
 extension Markdown.Diagnostic.Inline {
     public var body: some WHATWG.HTML.View {
-        CSS.HTML.Layout.Render.vertical(alignment: .fill) {
-            CSS.HTML.Layout.Render.horizontal(spacing: 0.05.rem) {
+        CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.vertical(alignment: .fill) {
+            CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.horizontal(spacing: 0.05.rem) {
                 WHATWG.HTML.ContentDivision.Element {
                     WHATWG.HTML.ContentDivision.Element {
                         level.icon

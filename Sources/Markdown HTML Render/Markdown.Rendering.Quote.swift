@@ -21,7 +21,7 @@ extension Markdown.Rendering.Quote {
                 let style = input.style.style(input.kind)
                 return Markdown.Rendering.capture {
                     WHATWG.HTML.BlockQuote.Element {
-                        CSS.HTML.Layout.Render.vertical(spacing: .rem(0.5)) {
+                        CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.vertical(spacing: .rem(0.5)) {
                             WHATWG.HTML.StrongImportance.Element {
                                 WHATWG.HTML.Text(input.kind)
                             }

@@ -26,7 +26,7 @@ extension Markdown.Configuration.Directives {
             case "Button":
                 .rendered(
                     WHATWG.HTML.AnyView {
-                        CSS.HTML.Layout.Render.vertical(alignment: .center) {
+                        CSS_HTML_Layout_Render::CSS_HTML_Layout_Render.vertical(alignment: .center) {
                             WHATWG.HTML.Anchor.Element(href: .init(directive.rawArguments)) {
                                 directive.children
                             }
