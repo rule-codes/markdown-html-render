@@ -47,7 +47,8 @@ let package = Package(
         .target(
             name: "Markdown HTML Render SwiftUI",
             dependencies: [
-                .target(name: "Markdown HTML Render")
+                .target(name: "Markdown HTML Render"),
+                .product(name: "HTML Render SwiftUI WebKit", package: "html-render"),
             ]
         ),
 

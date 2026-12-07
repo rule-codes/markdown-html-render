@@ -1,6 +1,7 @@
 #if canImport(SwiftUI) && (os(macOS) || os(iOS))
     import SwiftUI
     import HTML_Render
+    import HTML_Render_SwiftUI_WebKit
     @_spi(DynamicHTML) import HTML_Render
     import CSS_HTML_Rendering
     @testable import Markdown_HTML_Render
