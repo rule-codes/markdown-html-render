@@ -1,6 +1,6 @@
 # markdown-html-render
 
-Use this package when you write content in Markdown and want it inside an HTML page built with swift-html-render, as a view rather than an HTML string. Start from `Markdown`, which renders as an `HTML.View`. Change how an element renders with `Markdown.Rendering`, and change directives, slugs and diagnostic styles with `Markdown.Configuration`. If the output is a PDF, use swift-pdf instead.
+Use this package when you write content in Markdown and want it inside an HTML page built with html-render, as a view rather than an HTML string. Start from `Markdown`, which renders as an `HTML.View`. Change how an element renders with `Markdown.Rendering`, and change directives, slugs and diagnostic styles with `Markdown.Configuration`. If the output is a PDF, use pdf instead.
 
 ## Laws
 
