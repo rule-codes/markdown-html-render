@@ -1,13 +1,9 @@
 public import Markdown
 
 extension Markdown {
-    /// The syntax tree of swift-markdown, which parses the text that ``Markdown`` renders.
-    ///
-    /// The module of swift-markdown is also named `Markdown`, so its types are named here.
     public enum Syntax {}
 }
 
-/// The namespace of the swift-markdown types before they moved under ``Markdown/Syntax``.
 @available(*, deprecated, renamed: "Markdown.Syntax")
 public typealias SwiftMarkdown = Markdown.Syntax
 

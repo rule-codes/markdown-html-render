@@ -6,7 +6,7 @@ import Testing
 
 private let bookChapter: String = {
     var parts: [String] = ["# Chapter: The Architecture of Rendering"]
-    (1...100).forEach { i in
+    for i in 1...100 {
         parts.append(
             """
             ## Section \(i): Design Considerations
@@ -262,7 +262,7 @@ private struct BareHTMLVisitor: SwiftMarkdown.MarkupVisitor {
 
 private func generateBook(sections: Int) -> String {
     var parts: [String] = ["# Book Title"]
-    (1...sections).forEach { i in
+    for i in 1...sections {
         parts.append(
             """
             ## Section \(i)

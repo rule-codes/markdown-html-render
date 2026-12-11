@@ -16,7 +16,6 @@ extension Markdown {
     }
 }
 
-/// The timestamp of a transcript, before it moved under ``Markdown``.
 @available(*, deprecated, renamed: "Markdown.Timestamp")
 public typealias Timestamp = Markdown.Timestamp
 

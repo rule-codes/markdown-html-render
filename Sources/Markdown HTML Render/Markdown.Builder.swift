@@ -59,13 +59,10 @@ extension Markdown {
 
 extension Markdown.Builder {
 
-    /// Joins the paragraphs with one blank line between them, and drops the empty ones.
     public static func join(paragraphs: [String]) -> String {
         return paragraphs.filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 
-    /// Joins the lines into sections: an empty line ends a section, and one blank line
-    /// separates two sections.
     public static func join(sections lines: [String]) -> String {
         var result: [String] = []
         var currentSection: [String] = []

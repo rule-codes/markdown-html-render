@@ -5,7 +5,6 @@ import HTML_Render
 extension Markdown.Rendering {
     public struct List: Sendable {
         public var render: @Sendable (Input) -> [Renderer.Document.Action]
-        /// The renderer of each item of the list.
         public var item: Item
 
         public init(
@@ -41,7 +40,6 @@ extension Markdown.Rendering.List {
         .marginBottom(W3C.CSS.MarginBottom.zero)
     }
 
-    /// Renders an ordered list as `ol` and an unordered list as `ul`, by ``Input/isOrdered``.
     public static var `default`: Self {
         .init { input in
             (input.isOrdered ? orderedFrame : unorderedFrame).applying(children: input.children)

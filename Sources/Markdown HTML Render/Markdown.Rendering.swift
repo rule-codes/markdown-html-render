@@ -18,8 +18,6 @@ extension Markdown {
         public var inlineCode: Code.Inline
         public var link: Link
         public var image: Image
-        /// The renderer of a list and of its items; ``List/Input/isOrdered`` tells an ordered
-        /// list from an unordered one.
         public var list: List
         public var table: Table
         public var text: Text

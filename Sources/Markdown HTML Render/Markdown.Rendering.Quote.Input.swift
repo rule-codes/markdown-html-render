@@ -10,7 +10,6 @@ extension Markdown.Rendering.Quote {
         public let children: [Markdown.Rendering.Action]
         public let isDiagnostic: Bool
         public let diagnosticLevel: Markdown.Diagnostic.Level?
-        /// The configured colours for block quotes, looked up by `kind`.
         public let style: Markdown.Configuration.Style.Quote
 
         public init(

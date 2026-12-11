@@ -75,7 +75,6 @@ extension Markdown {
 }
 
 extension Markdown {
-    /// The sections of the markdown, one for each heading that a timestamp follows, in order.
     public static func sections(
         in markdown: String,
         rendering: Rendering = .default,

@@ -42,7 +42,7 @@ private let mediumMarkdown = """
 
 private let largeMarkdown: String = {
     var sections: [String] = ["# Large Document"]
-    (1...20).forEach { i in
+    for i in 1...20 {
         sections.append(
             """
             ## Section \(i)
@@ -168,7 +168,7 @@ private let massiveMarkdown: String = {
 
 private func generateMarkdown(sections: Int) -> String {
     var parts: [String] = ["# Stress Test Document"]
-    (1...sections).forEach { i in
+    for i in 1...sections {
         parts.append(
             """
             ## Section \(i)
