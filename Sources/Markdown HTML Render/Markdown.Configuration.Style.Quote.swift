@@ -53,8 +53,3 @@ extension Markdown.Configuration.Style.Quote {
         }
     }
 }
-
-extension Markdown.Configuration.Style {
-    @available(*, deprecated, renamed: "Markdown.Configuration.Style.Quote")
-    public typealias BlockQuoteStyle = Markdown.Configuration.Style.Quote
-}

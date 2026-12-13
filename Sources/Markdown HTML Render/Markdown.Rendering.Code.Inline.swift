@@ -22,8 +22,3 @@ extension Markdown.Rendering.Code.Inline {
         .init { input in frame.applying(children: [.text(input.code)]) }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Code.Inline")
-    public typealias InlineCode = Markdown.Rendering.Code.Inline
-}

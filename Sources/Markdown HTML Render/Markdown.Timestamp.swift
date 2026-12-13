@@ -16,9 +16,6 @@ extension Markdown {
     }
 }
 
-@available(*, deprecated, renamed: "Markdown.Timestamp")
-public typealias Timestamp = Markdown.Timestamp
-
 extension Markdown.Timestamp {
     public var duration: Int {
         hour * 60 * 60 + minute * 60 + second

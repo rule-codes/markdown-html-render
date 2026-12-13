@@ -56,7 +56,7 @@ extension Markdown.Rendering.Heading {
     private static let headingColorTemplate: [Renderer.Document.Action] = {
 
         Markdown.Rendering.capture {
-            WHATWG.HTML.Tag.Element(tag: "h1") { WHATWG.HTML.Empty() }
+            WHATWG.HTML.H1.Element { WHATWG.HTML.Empty() }
                 .css
                 .color(CSS.Color.off.black)
         }.filter {

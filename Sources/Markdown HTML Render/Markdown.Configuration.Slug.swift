@@ -66,8 +66,3 @@ extension Markdown.Configuration.Slug {
         }
     }
 }
-
-extension Markdown.Configuration {
-    @available(*, deprecated, renamed: "Markdown.Configuration.Slug")
-    public typealias SlugGenerator = Markdown.Configuration.Slug
-}

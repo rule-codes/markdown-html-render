@@ -15,8 +15,3 @@ extension Markdown.Rendering.Break.Soft {
         }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Soft")
-    public typealias SoftBreak = Markdown.Rendering.Break.Soft
-}

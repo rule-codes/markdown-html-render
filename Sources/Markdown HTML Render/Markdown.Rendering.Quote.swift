@@ -51,8 +51,3 @@ extension Markdown.Rendering.Quote {
         }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Quote")
-    public typealias BlockQuote = Markdown.Rendering.Quote
-}

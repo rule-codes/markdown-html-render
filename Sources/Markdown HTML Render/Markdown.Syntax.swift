@@ -4,9 +4,6 @@ extension Markdown {
     public enum Syntax {}
 }
 
-@available(*, deprecated, renamed: "Markdown.Syntax")
-public typealias SwiftMarkdown = Markdown.Syntax
-
 extension Markdown.Syntax {
 
     public typealias Document = Markdown::Document

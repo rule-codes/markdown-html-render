@@ -44,8 +44,3 @@ extension Markdown.Configuration.Style.Icons {
         )
     }
 }
-
-extension Markdown.Configuration.Style.Icons {
-    @available(*, deprecated, renamed: "Markdown.Diagnostic.Icon.Kind")
-    public typealias DiagnosticIconKind = Markdown.Diagnostic.Icon.Kind
-}

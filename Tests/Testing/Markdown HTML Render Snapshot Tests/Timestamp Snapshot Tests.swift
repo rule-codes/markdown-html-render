@@ -5,7 +5,7 @@ import Testing
 extension `Snapshot Tests`.`Timestamp` {
     @Test
     func `timestamp with speaker renders speaker name`() {
-        let timestamp = Timestamp(format: "1:23:45", speaker: "John")
+        let timestamp = Markdown.Timestamp(format: "1:23:45", speaker: "John")
         #expect(timestamp != nil)
         if let timestamp {
             snapshot(as: .html) {
@@ -25,7 +25,7 @@ extension `Snapshot Tests`.`Timestamp` {
 
     @Test
     func `timestamp without speaker renders time only`() {
-        let timestamp = Timestamp(format: "5:30", speaker: nil)
+        let timestamp = Markdown.Timestamp(format: "5:30", speaker: nil)
         #expect(timestamp != nil)
         if let timestamp {
             snapshot(as: .html) {
@@ -45,7 +45,7 @@ extension `Snapshot Tests`.`Timestamp` {
 
     @Test
     func `short timestamp renders correctly`() {
-        let timestamp = Timestamp(format: "0:45", speaker: nil)
+        let timestamp = Markdown.Timestamp(format: "0:45", speaker: nil)
         #expect(timestamp != nil)
         #expect(timestamp?.duration == 45)
     }

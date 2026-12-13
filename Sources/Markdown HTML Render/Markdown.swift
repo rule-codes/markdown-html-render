@@ -91,35 +91,3 @@ extension Markdown {
         return converter.sections
     }
 }
-
-extension Markdown {
-    @available(*, deprecated, message: "rewrite: sections(in: $0)")
-    public static func tableOfContents(from markdown: String) -> [Section] {
-        sections(in: markdown)
-    }
-
-    @available(*, deprecated, message: "rewrite: sections(in: $0, configuration: $1)")
-    public static func tableOfContents(
-        from markdown: String,
-        configuration: Configuration
-    ) -> [Section] {
-        sections(in: markdown, configuration: configuration)
-    }
-
-    @available(*, deprecated, message: "rewrite: sections(in: $0, rendering: $1)")
-    public static func tableOfContents(
-        from markdown: String,
-        rendering: Rendering
-    ) -> [Section] {
-        sections(in: markdown, rendering: rendering)
-    }
-
-    @available(*, deprecated, message: "rewrite: sections(in: $0, rendering: $2, configuration: $1)")
-    public static func tableOfContents(
-        from markdown: String,
-        configuration: Configuration,
-        rendering: Rendering
-    ) -> [Section] {
-        sections(in: markdown, rendering: rendering, configuration: configuration)
-    }
-}

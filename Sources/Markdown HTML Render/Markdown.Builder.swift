@@ -86,18 +86,6 @@ extension Markdown.Builder {
     }
 }
 
-extension Markdown.Builder {
-    @available(*, deprecated, renamed: "join(paragraphs:)")
-    public static func buildFinalResultWithParagraphs(_ component: [String]) -> String {
-        join(paragraphs: component)
-    }
-
-    @available(*, deprecated, renamed: "join(sections:)")
-    public static func processMarkdownSections(_ lines: [String]) -> String {
-        join(sections: lines)
-    }
-}
-
 extension String {
     @_disfavoredOverload
     public init(@Markdown.Builder markdown builder: () -> String) {

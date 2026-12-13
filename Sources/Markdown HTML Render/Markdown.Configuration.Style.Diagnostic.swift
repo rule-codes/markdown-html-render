@@ -34,8 +34,3 @@ extension Markdown.Configuration.Style.Diagnostic {
         }
     }
 }
-
-extension Markdown.Configuration.Style {
-    @available(*, deprecated, renamed: "Markdown.Configuration.Style.Diagnostic")
-    public typealias DiagnosticStyle = Markdown.Configuration.Style.Diagnostic
-}

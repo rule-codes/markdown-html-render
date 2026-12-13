@@ -32,8 +32,3 @@ extension Markdown.Rendering.Break.Thematic {
         .init { cached }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Thematic")
-    public typealias ThematicBreak = Markdown.Rendering.Break.Thematic
-}

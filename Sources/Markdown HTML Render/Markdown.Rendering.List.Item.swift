@@ -26,8 +26,3 @@ extension Markdown.Rendering.List.Item {
         .init { input in frame.applying(children: input.children) }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.List.Item")
-    public typealias ListItem = Markdown.Rendering.List.Item
-}

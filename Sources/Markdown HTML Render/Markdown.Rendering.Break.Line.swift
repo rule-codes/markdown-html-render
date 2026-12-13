@@ -17,8 +17,3 @@ extension Markdown.Rendering.Break.Line {
         .init { cached }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Break.Line")
-    public typealias LineBreak = Markdown.Rendering.Break.Line
-}

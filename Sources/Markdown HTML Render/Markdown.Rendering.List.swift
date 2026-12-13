@@ -46,15 +46,3 @@ extension Markdown.Rendering.List {
         }
     }
 }
-
-extension Markdown.Rendering.List {
-    @available(*, deprecated, renamed: "default")
-    public static var defaultOrdered: Self {
-        .init { input in orderedFrame.applying(children: input.children) }
-    }
-
-    @available(*, deprecated, renamed: "default")
-    public static var defaultUnordered: Self {
-        .init { input in unorderedFrame.applying(children: input.children) }
-    }
-}

@@ -47,8 +47,3 @@ extension Markdown.Rendering.Code.Block {
         }
     }
 }
-
-extension Markdown.Rendering {
-    @available(*, deprecated, renamed: "Markdown.Rendering.Code.Block")
-    public typealias CodeBlock = Markdown.Rendering.Code.Block
-}
