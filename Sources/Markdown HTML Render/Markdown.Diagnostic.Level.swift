@@ -1,3 +1,4 @@
+import Apple_DocC
 import CSS_HTML_Rendering
 import CSS_Theming
 import HTML_Render
@@ -16,8 +17,8 @@ extension Markdown.Diagnostic {
 }
 
 extension Markdown.Diagnostic.Level {
-    init?(aside: Markdown.Syntax.Aside) {
-        switch aside.kind.rawValue {
+    init?(aside: Apple.DocC.Aside) {
+        switch aside.kind.name {
         case "Error": self = .error
         case "Expected Failure": self = .knownIssue
         case "Failed": self = .issue

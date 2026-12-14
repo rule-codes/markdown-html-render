@@ -1,3 +1,5 @@
+import Apple_DocC
+public import CommonMark
 import CSS_HTML_Layout_Render
 import CSS_HTML_Rendering
 import CSS_Theming
@@ -57,21 +59,25 @@ extension Markdown {
         _ view: borrowing Self,
         context: inout Renderer::Renderer.Document.Context
     ) {
-        let document = Markdown.Syntax.Document(
-            parsing: view.markdownString,
-            options: .parseBlockDirectives
-        )
+        let document = Markdown.parser.parse(view.markdownString)
 
         var converter = Rendering.Converter(
             configuration: view.configuration,
             rendering: view.rendering,
             previewOnly: view.previewOnly
         )
-        let contentActions = converter.visit(document)
+        let contentActions = converter.render(document)
 
         let frame = view.previewOnly ? Self.outerFramePreview : Self.outerFrame
         context.interpret(markdown: frame.applying(children: contentActions))
     }
+}
+
+extension Markdown {
+    public static let parser = CommonMark.Parser(
+        starts: Apple.DocC.starts,
+        punctuation: .smart
+    )
 }
 
 extension Markdown {
@@ -85,9 +91,7 @@ extension Markdown {
             rendering: rendering,
             previewOnly: false
         )
-        _ = converter.visit(
-            Markdown.Syntax.Document(parsing: markdown, options: .parseBlockDirectives)
-        )
+        _ = converter.render(Markdown.parser.parse(markdown))
         return converter.sections
     }
 }

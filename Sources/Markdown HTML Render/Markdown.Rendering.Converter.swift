@@ -1,5 +1,7 @@
+import Apple_DocC
 import CSS_HTML_Rendering
 import CSS_Theming
+import CommonMark
 import HTML_Render
 import Renderer
 import Renderer_Document
@@ -7,7 +9,7 @@ import Standard_Library_Extensions
 
 extension Markdown.Rendering {
 
-    struct Converter: Markdown.Syntax.MarkupVisitor {
+    struct Converter {
         let rendering: Markdown.Rendering
         let configuration: Markdown.Configuration
         let previewOnly: Bool
@@ -30,360 +32,183 @@ extension Markdown.Rendering {
 }
 
 extension Markdown.Rendering.Converter {
-    typealias Result = [Renderer.Document.Action]
+    typealias Actions = [Renderer.Document.Action]
 
-    mutating func defaultVisit(
-        _ markup: any Markdown.Syntax.Markup
-    ) -> [Renderer.Document.Action] {
-        var actions: [Renderer.Document.Action] = []
-        for child in markup.children {
+    mutating func render(_ document: CommonMark.Document) -> Actions {
+        var actions: Actions = []
+        for block in document.blocks {
             if previewOnly && sections.count > 1 { break }
-            actions.append(contentsOf: visit(child))
+            actions.append(contentsOf: render(block))
         }
         return actions
     }
 
-    mutating func visitText(
-        _ text: Markdown.Syntax.Text
-    ) -> [Renderer.Document.Action] {
-        rendering.text.render(.init(text: text.string))
-    }
-
-    mutating func visitHeading(
-        _ heading: Markdown.Syntax.Heading
-    ) -> [Renderer.Document.Action] {
-        let slug = generateSlug(for: heading.plainText)
-        currentSection = (title: heading.plainText, id: slug, level: heading.level)
-
-        var childActions: [Renderer.Document.Action] = []
-        for child in heading.children {
-            childActions.append(contentsOf: visit(child))
-        }
-
-        return rendering.heading.render(
-            .init(
-                level: heading.level,
-                slug: slug,
-                plainText: heading.plainText,
-                children: childActions
-            )
-        )
-    }
-
-    mutating func visitParagraph(
-        _ paragraph: Markdown.Syntax.Paragraph
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in paragraph.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.paragraph.render(.init(children: childActions))
-    }
-
-    mutating func visitCodeBlock(
-        _ codeBlock: Markdown.Syntax.CodeBlock
-    ) -> [Renderer.Document.Action] {
-        let languageInfo: (language: String?, highlightLines: String?)
-        if let lang = codeBlock.language {
-            let parts = lang.split(separator: ":", maxSplits: 2)
-            languageInfo = (
-                language: parts.first.map(String.init),
-                highlightLines: parts.dropFirst().first.map(String.init)
-            )
-        } else {
-            languageInfo = (nil, nil)
-        }
-
-        return rendering.codeBlock.render(
-            .init(
-                language: languageInfo.language,
-                code: codeBlock.code,
-                highlightLines: languageInfo.highlightLines
-            )
-        )
-    }
-
-    mutating func visitBlockQuote(
-        _ blockQuote: Markdown.Syntax.BlockQuote
-    ) -> [Renderer.Document.Action] {
-        let aside = Markdown.Syntax.Aside(blockQuote)
-        let kind = aside.kind.displayName
-        // swift-linter:disable:next raw value access
-        // REASON: Aside.Kind of swift-markdown gives its name only as rawValue; displayName differs for kinds such as SeeAlso.
-        let diagnosticLevel = configuration.style.diagnostic.level(aside.kind.rawValue)
-
-        var childActions: [Renderer.Document.Action] = []
-        for child in aside.content {
-            childActions.append(contentsOf: visit(child))
-        }
-
-        return rendering.blockQuote.render(
-            .init(
-                kind: kind,
-                children: childActions,
-                isDiagnostic: diagnosticLevel != nil,
-                diagnosticLevel: diagnosticLevel,
-                style: configuration.style.blockQuote
-            )
-        )
-    }
-
-    mutating func visitEmphasis(
-        _ emphasis: Markdown.Syntax.Emphasis
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in emphasis.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.emphasis.render(.init(children: childActions))
-    }
-
-    mutating func visitStrong(
-        _ strong: Markdown.Syntax.Strong
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in strong.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.strong.render(.init(children: childActions))
-    }
-
-    mutating func visitStrikethrough(
-        _ strikethrough: Markdown.Syntax.Strikethrough
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in strikethrough.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.strikethrough.render(.init(children: childActions))
-    }
-
-    mutating func visitInlineCode(
-        _ inlineCode: Markdown.Syntax.InlineCode
-    ) -> [Renderer.Document.Action] {
-        rendering.inlineCode.render(.init(code: inlineCode.code))
-    }
-
-    mutating func visitLink(
-        _ link: Markdown.Syntax.Link
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in link.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.link.render(
-            .init(
-                destination: link.destination,
-                title: link.title,
-                children: childActions
-            )
-        )
-    }
-
-    mutating func visitImage(
-        _ image: Markdown.Syntax.Image
-    ) -> [Renderer.Document.Action] {
-        rendering.image.render(
-            .init(
-                source: image.source,
-                alt: image.plainText,
-                title: image.title
-            )
-        )
-    }
-
-    mutating func visitOrderedList(
-        _ orderedList: Markdown.Syntax.OrderedList
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in orderedList.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.list.render(.init(isOrdered: true, children: childActions))
-    }
-
-    mutating func visitUnorderedList(
-        _ unorderedList: Markdown.Syntax.UnorderedList
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in unorderedList.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.list.render(.init(isOrdered: false, children: childActions))
-    }
-
-    mutating func visitListItem(
-        _ listItem: Markdown.Syntax.ListItem
-    ) -> [Renderer.Document.Action] {
-        var childActions: [Renderer.Document.Action] = []
-        for child in listItem.children {
-            childActions.append(contentsOf: visit(child))
-        }
-        return rendering.list.item.render(.init(children: childActions))
-    }
-
-    mutating func visitTable(
-        _ table: Markdown.Syntax.Table
-    ) -> [Renderer.Document.Action] {
-        let headActions = render(
-            tagName: "th",
-            cells: table.head.cells,
-            columnAlignments: table.columnAlignments
-        )
-
-        var bodyActions: [Renderer.Document.Action] = []
-        for row in table.body.rows {
-            let rowCells = render(
-                tagName: "td",
-                cells: row.cells,
-                columnAlignments: table.columnAlignments
-            )
-            bodyActions.append(
-                .push(
-                    .element(tagName: "tr", isBlock: true, isVoid: false, isPreElement: false)
-                )
-            )
-            bodyActions.append(contentsOf: rowCells)
-            bodyActions.append(.pop(.element(isBlock: true)))
-        }
-
-        return rendering.table.render(
-            .init(
-                head: headActions,
-                body: bodyActions,
-                hasHead: !table.head.isEmpty,
-                hasBody: !table.body.isEmpty
-            )
-        )
-    }
-
-    private mutating func render(
-        tagName: String,
-        cells: some Swift.Sequence<Markdown.Syntax.Table.Cell>,
-        columnAlignments: [Markdown.Syntax.Table.ColumnAlignment?]
-    ) -> [Renderer.Document.Action] {
-        var actions: [Renderer.Document.Action] = []
-        var column = 0
-        for cell in cells {
-            if cell.colspan > 0 && cell.rowspan > 0 {
-                actions.append(
-                    .push(
-                        .element(
-                            tagName: tagName,
-                            isBlock: false,
-                            isVoid: false,
-                            isPreElement: false
-                        )
-                    )
-                )
-                if let alignment = columnAlignments[column]?.attributeValue {
-                    actions.append(.attribute(set: "align", value: alignment))
-                }
-                if cell.colspan != 1 {
-                    actions.append(.attribute(set: "colspan", value: "\(cell.colspan)"))
-                }
-                if cell.rowspan != 1 {
-                    actions.append(.attribute(set: "rowspan", value: "\(cell.rowspan)"))
-                }
-                for child in cell.children {
-                    actions.append(contentsOf: visit(child))
-                }
-                actions.append(.pop(.element(isBlock: false)))
-                column += Int(cell.colspan)
-            }
+    mutating func render(_ blocks: [CommonMark.Block]) -> Actions {
+        var actions: Actions = []
+        for block in blocks {
+            actions.append(contentsOf: render(block))
         }
         return actions
     }
 
-    mutating func visitLineBreak(
-        _ lineBreak: Markdown.Syntax.LineBreak
-    ) -> [Renderer.Document.Action] {
-        rendering.break.line.render()
+    mutating func render(_ inlines: [CommonMark.Inline]) -> Actions {
+        var actions: Actions = []
+        for inline in inlines {
+            actions.append(contentsOf: render(inline))
+        }
+        return actions
     }
 
-    mutating func visitSoftBreak(
-        _ softBreak: Markdown.Syntax.SoftBreak
-    ) -> [Renderer.Document.Action] {
-        rendering.break.soft.render()
-    }
+    mutating func render(_ block: CommonMark.Block) -> Actions {
+        switch block {
+        case .paragraph(let content):
+            return rendering.paragraph.render(.init(children: render(content)))
 
-    mutating func visitThematicBreak(
-        _ thematicBreak: Markdown.Syntax.ThematicBreak
-    ) -> [Renderer.Document.Action] {
-        rendering.break.thematic.render()
-    }
-
-    mutating func visitHTMLBlock(
-        _ html: Markdown.Syntax.HTMLBlock
-    ) -> [Renderer.Document.Action] {
-        [.raw(html.rawHTML.utf8.map { .init(bitPattern: $0) })]
-    }
-
-    mutating func visitInlineHTML(
-        _ inlineHTML: Markdown.Syntax.InlineHTML
-    ) -> [Renderer.Document.Action] {
-        [.raw(inlineHTML.rawHTML.utf8.map { .init(bitPattern: $0) })]
-    }
-
-    mutating func visitBlockDirective(
-        _ blockDirective: Markdown.Syntax.BlockDirective
-    ) -> [Renderer.Document.Action] {
-
-        if blockDirective.name == "T" {
-            let segments = blockDirective.argumentText.segments
-                .map(\.trimmedText)
-                .joined()
-                .split(separator: ", ")
-
-            if let segment = segments.first {
-                let timestamp = Markdown.Timestamp(
-                    format: String(segment),
-                    speaker: segments.dropFirst().first.map { String($0) }
+        case .heading(let heading):
+            let plainText = heading.content.plainText
+            let slug = generateSlug(for: plainText)
+            currentSection = (title: plainText, id: slug, level: heading.level)
+            return rendering.heading.render(
+                .init(
+                    level: heading.level,
+                    slug: slug,
+                    plainText: plainText,
+                    children: render(heading.content)
                 )
-                currentTimestamp = timestamp
-                if let currentSection {
-                    sections.append(
-                        Markdown.Section(
-                            title: currentSection.title,
-                            id: currentSection.id,
-                            level: currentSection.level,
-                            timestamp: timestamp
-                        )
-                    )
-                    self.currentSection = nil
-                }
-                return Markdown.Rendering.capture { timestamp }
+            )
+
+        case .thematicBreak:
+            return rendering.break.thematic.render()
+
+        case .code(let code):
+            var language: String?
+            var highlightLines: String?
+            if let info = code.info {
+                let parts = info.split(separator: ":", maxSplits: 2)
+                language = parts.first.map(String.init)
+                highlightLines = parts.dropFirst().first.map(String.init)
             }
-            return []
+            return rendering.codeBlock.render(
+                .init(language: language, code: code.text, highlightLines: highlightLines)
+            )
+
+        case .html(let html):
+            return [.raw((html + "\n").utf8.map { .init(bitPattern: $0) })]
+
+        case .quote(let blocks):
+            let aside = Apple.DocC.Aside(quote: blocks)
+            let diagnosticLevel = configuration.style.diagnostic.level(aside.kind.name)
+            return rendering.blockQuote.render(
+                .init(
+                    kind: aside.kind.displayName,
+                    children: render(aside.blocks),
+                    isDiagnostic: diagnosticLevel != nil,
+                    diagnosticLevel: diagnosticLevel,
+                    style: configuration.style.blockQuote
+                )
+            )
+
+        case .list(let list):
+            var items: Actions = []
+            for item in list.items {
+                let children = render(item.blocks)
+                items.append(contentsOf: rendering.list.item.render(.init(children: children)))
+            }
+            let isOrdered: Bool
+            if case .ordered = list.kind {
+                isOrdered = true
+            } else {
+                isOrdered = false
+            }
+            return rendering.list.render(.init(isOrdered: isOrdered, children: items))
+
+        case .extension(let node):
+            if let directive = node as? Apple.DocC.Directive {
+                return render(directive)
+            }
+            return render(extension: node)
+        }
+    }
+
+    mutating func render(_ inline: CommonMark.Inline) -> Actions {
+        switch inline {
+        case .text(let text):
+            return rendering.text.render(.init(text: text))
+        case .code(let code):
+            return rendering.inlineCode.render(.init(code: code))
+        case .emphasis(let content):
+            return rendering.emphasis.render(.init(children: render(content)))
+        case .strong(let content):
+            return rendering.strong.render(.init(children: render(content)))
+        case .link(let link):
+            return rendering.link.render(
+                .init(
+                    destination: link.destination.isEmpty ? nil : link.destination,
+                    title: link.title,
+                    children: render(link.content)
+                )
+            )
+        case .image(let image):
+            return rendering.image.render(
+                .init(
+                    source: image.source.isEmpty ? nil : image.source,
+                    alt: image.description.plainText,
+                    title: image.title
+                )
+            )
+        case .html(let html):
+            return [.raw(html.utf8.map { .init(bitPattern: $0) })]
+        case .softBreak:
+            return rendering.break.soft.render()
+        case .lineBreak:
+            return rendering.break.line.render()
+        case .extension(let node):
+            return render(extension: node)
+        }
+    }
+}
+
+extension Markdown.Rendering.Converter {
+    mutating func render(_ directive: Apple.DocC.Directive) -> Actions {
+        if directive.name == "T" {
+            let segments = directive.arguments.joined().split(separator: ", ")
+            guard let segment = segments.first else { return [] }
+            let timestamp = Markdown.Timestamp(
+                format: String(segment),
+                speaker: segments.dropFirst().first.map { String($0) }
+            )
+            currentTimestamp = timestamp
+            if let currentSection {
+                sections.append(
+                    Markdown.Section(
+                        title: currentSection.title,
+                        id: currentSection.id,
+                        level: currentSection.level,
+                        timestamp: timestamp
+                    )
+                )
+                self.currentSection = nil
+            }
+            return Markdown.Rendering.capture { timestamp }
         }
 
-        var mutableSelf = self
-        var childActions: [Renderer.Document.Action] = []
-        for child in blockDirective.children {
-            childActions.append(contentsOf: mutableSelf.visit(child))
-        }
-        self = mutableSelf
+        var copy = self
+        let childActions = copy.render(directive.blocks)
+        self = copy
 
         let childrenView = WHATWG.HTML.AnyView { Markdown.Rendering.Replay(actions: childActions) }
-
-        let directive = Markdown.Configuration.Directives.Directive(
-            name: blockDirective.name,
-            rawArguments: blockDirective.argumentText.segments.map(\.trimmedText).joined(
-                separator: " "
-            ),
-            arguments: parseArguments(from: blockDirective),
+        let handled = Markdown.Configuration.Directives.Directive(
+            name: directive.name,
+            rawArguments: directive.arguments.joined(separator: " "),
+            arguments: Self.arguments(directive.arguments.joined()),
             children: childrenView
         )
 
-        let result = configuration.directives.handler(directive)
-
-        switch result {
+        switch configuration.directives.handler(handled) {
         case .rendered(let view):
             return Markdown.Rendering.capture { view }
-
         case .suppress:
             return []
-
         case .useDefault:
             return childActions
         }
@@ -397,12 +222,8 @@ extension Markdown.Rendering.Converter {
         return slug
     }
 
-    private func parseArguments(
-        from block: Markdown.Syntax.BlockDirective
-    ) -> [String: String] {
+    static func arguments(_ text: String) -> [String: String] {
         var result: [String: String] = [:]
-        let text = block.argumentText.segments.map(\.trimmedText).joined()
-
         var remaining = text[...]
         while !remaining.isEmpty {
             remaining = remaining.drop { $0.isWhitespace || $0 == "," }
@@ -431,17 +252,6 @@ extension Markdown.Rendering.Converter {
                 remaining = remaining[endIndex...]
             }
         }
-
         return result
-    }
-}
-
-extension Markdown.Syntax.Table.ColumnAlignment {
-    fileprivate var attributeValue: String {
-        switch self {
-        case .center: "center"
-        case .left: "left"
-        case .right: "right"
-        }
     }
 }
