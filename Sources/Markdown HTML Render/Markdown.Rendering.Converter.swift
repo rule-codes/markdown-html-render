@@ -37,36 +37,57 @@ extension Markdown.Rendering.Converter {
 
     mutating func render(_ document: CommonMark.Document) -> Actions {
         var actions: Actions = []
-        for block in document.blocks {
+        for block in Apple.DocC.Aside.read(document.blocks) {
             if previewOnly && sections.count > 1 { break }
-            actions.append(contentsOf: render(block))
+            actions.append(contentsOf: render(CommonMark.HTML.nodes([block])))
         }
         return actions
     }
 
     mutating func render(_ blocks: [CommonMark.Block]) -> Actions {
+        render(CommonMark.HTML.nodes(Apple.DocC.Aside.read(blocks)))
+    }
+
+    mutating func render(_ nodes: [CommonMark.HTML.Node]) -> Actions {
         var actions: Actions = []
-        for block in blocks {
-            actions.append(contentsOf: render(block))
+        for node in nodes {
+            actions.append(contentsOf: render(node))
         }
         return actions
     }
 
-    mutating func render(_ inlines: [CommonMark.Inline]) -> Actions {
-        var actions: Actions = []
-        for inline in inlines {
-            actions.append(contentsOf: render(inline))
+    mutating func render(_ node: CommonMark.HTML.Node) -> Actions {
+        switch node {
+        case .element(let element, let children):
+            return render(element, children: children)
+
+        case .text(let text):
+            return rendering.text.render(.init(text: text))
+
+        case .raw(let html):
+            return [.raw(html.utf8.map { .init(bitPattern: $0) })]
+
+        case .block(let node):
+            if let directive = node as? Apple.DocC.Directive {
+                return render(directive)
+            }
+            if let aside = node as? Apple.DocC.Aside {
+                return render(aside)
+            }
+            return render(extension: node)
+
+        case .inline(let node):
+            return render(extension: node)
         }
-        return actions
     }
 
-    mutating func render(_ block: CommonMark.Block) -> Actions {
-        switch block {
-        case .paragraph(let content):
-            return rendering.paragraph.render(.init(children: render(content)))
+    mutating func render(_ element: CommonMark.HTML.Element, children: [CommonMark.HTML.Node]) -> Actions {
+        switch element {
+        case .paragraph:
+            return rendering.paragraph.render(.init(children: render(children)))
 
         case .heading(let heading):
-            let plainText = heading.content.plainText
+            let plainText = String(Self.plainText(children).map { $0 == "\n" ? " " : $0 })
             let slug = generateSlug(for: plainText)
             currentSection = (title: plainText, id: slug, level: heading.level)
             return rendering.heading.render(
@@ -74,107 +95,116 @@ extension Markdown.Rendering.Converter {
                     level: heading.level,
                     slug: slug,
                     plainText: plainText,
-                    children: render(heading.content)
+                    children: render(children)
                 )
             )
 
         case .thematicBreak:
             return rendering.break.thematic.render()
 
-        case .code(let code):
-            var language: String?
-            var highlightLines: String?
-            if let info = code.info {
-                let parts = info.split(separator: ":", maxSplits: 2)
-                language = parts.first.map(String.init)
-                highlightLines = parts.dropFirst().first.map(String.init)
+        case .preformattedText:
+            var info: Substring?
+            var code: [CommonMark.HTML.Node] = children
+            if case .element(.code(_, let `class`), let content)? = children.first {
+                info = `class`.map { $0.description.dropFirst("language-".count) }
+                code = content
             }
+            let parts = info?.split(separator: ":", maxSplits: 2)
             return rendering.codeBlock.render(
-                .init(language: language, code: code.text, highlightLines: highlightLines)
-            )
-
-        case .html(let html):
-            return [.raw((html + "\n").utf8.map { .init(bitPattern: $0) })]
-
-        case .quote(let blocks):
-            let aside = Apple.DocC.Aside(quote: blocks)
-            let diagnosticLevel = configuration.style.diagnostic.level(aside.kind.name)
-            return rendering.blockQuote.render(
                 .init(
-                    kind: aside.kind.displayName,
-                    children: render(aside.blocks),
-                    isDiagnostic: diagnosticLevel != nil,
-                    diagnosticLevel: diagnosticLevel,
-                    style: configuration.style.blockQuote
+                    language: parts?.first.map(String.init),
+                    code: Self.plainText(code),
+                    highlightLines: parts?.dropFirst().first.map(String.init)
                 )
             )
 
-        case .list(let list):
-            var items: Actions = []
-            for item in list.items {
-                let children = render(item.blocks)
-                items.append(contentsOf: rendering.list.item.render(.init(children: children)))
-            }
-            let isOrdered: Bool
-            if case .ordered = list.kind {
-                isOrdered = true
-            } else {
-                isOrdered = false
-            }
-            return rendering.list.render(.init(isOrdered: isOrdered, children: items))
+        case .code:
+            return rendering.inlineCode.render(.init(code: Self.plainText(children)))
 
-        case .extension(let node):
-            if let directive = node as? Apple.DocC.Directive {
-                return render(directive)
-            }
-            return render(extension: node)
-        }
-    }
+        case .blockQuote:
+            return render(Apple.DocC.Aside(kind: .note, blocks: []), children: render(children))
 
-    mutating func render(_ inline: CommonMark.Inline) -> Actions {
-        switch inline {
-        case .text(let text):
-            return rendering.text.render(.init(text: text))
+        case .unorderedList:
+            return rendering.list.render(.init(isOrdered: false, children: render(children)))
 
-        case .code(let code):
-            return rendering.inlineCode.render(.init(code: code))
+        case .orderedList:
+            return rendering.list.render(.init(isOrdered: true, children: render(children)))
 
-        case .emphasis(let content):
-            return rendering.emphasis.render(.init(children: render(content)))
+        case .listItem:
+            return rendering.list.item.render(.init(children: render(children)))
 
-        case .strong(let content):
-            return rendering.strong.render(.init(children: render(content)))
+        case .emphasis:
+            return rendering.emphasis.render(.init(children: render(children)))
 
-        case .link(let link):
+        case .strongImportance:
+            return rendering.strong.render(.init(children: render(children)))
+
+        case .anchor(let anchor, let title):
+            let destination = anchor.href?.description ?? ""
             return rendering.link.render(
                 .init(
-                    destination: link.destination.isEmpty ? nil : link.destination,
-                    title: link.title,
-                    children: render(link.content)
+                    destination: destination.isEmpty ? nil : destination,
+                    title: title?.description,
+                    children: render(children)
                 )
             )
 
-        case .image(let image):
+        case .image(let image, let title):
+            let source = image.src?.description ?? ""
             return rendering.image.render(
                 .init(
-                    source: image.source.isEmpty ? nil : image.source,
-                    alt: image.description.plainText,
-                    title: image.title
+                    source: source.isEmpty ? nil : source,
+                    alt: image.alt?.description,
+                    title: title?.description
                 )
             )
-
-        case .html(let html):
-            return [.raw(html.utf8.map { .init(bitPattern: $0) })]
-
-        case .softBreak:
-            return rendering.break.soft.render()
 
         case .lineBreak:
             return rendering.break.line.render()
-
-        case .extension(let node):
-            return render(extension: node)
         }
+    }
+
+    mutating func render(_ aside: Apple.DocC.Aside) -> Actions {
+        render(aside, children: render(aside.blocks))
+    }
+
+    func render(_ aside: Apple.DocC.Aside, children: Actions) -> Actions {
+        let diagnosticLevel = configuration.style.diagnostic.level(aside.kind.name)
+        return rendering.blockQuote.render(
+            .init(
+                kind: aside.kind.displayName,
+                children: children,
+                isDiagnostic: diagnosticLevel != nil,
+                diagnosticLevel: diagnosticLevel,
+                style: configuration.style.blockQuote
+            )
+        )
+    }
+
+    static func plainText(_ nodes: [CommonMark.HTML.Node]) -> String {
+        var text = ""
+        for node in nodes {
+            switch node {
+            case .element(.image(let image, _), _):
+                text += image.alt?.description ?? ""
+
+            case .element(.lineBreak, _):
+                break
+
+            case .element(_, let children):
+                text += plainText(children)
+
+            case .text(let content), .raw(let content):
+                text += content
+
+            case .inline(let node):
+                text += node.plainText
+
+            case .block:
+                break
+            }
+        }
+        return text
     }
 }
 
