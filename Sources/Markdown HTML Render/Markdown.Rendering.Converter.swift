@@ -135,12 +135,16 @@ extension Markdown.Rendering.Converter {
         switch inline {
         case .text(let text):
             return rendering.text.render(.init(text: text))
+
         case .code(let code):
             return rendering.inlineCode.render(.init(code: code))
+
         case .emphasis(let content):
             return rendering.emphasis.render(.init(children: render(content)))
+
         case .strong(let content):
             return rendering.strong.render(.init(children: render(content)))
+
         case .link(let link):
             return rendering.link.render(
                 .init(
@@ -149,6 +153,7 @@ extension Markdown.Rendering.Converter {
                     children: render(link.content)
                 )
             )
+
         case .image(let image):
             return rendering.image.render(
                 .init(
@@ -157,12 +162,16 @@ extension Markdown.Rendering.Converter {
                     title: image.title
                 )
             )
+
         case .html(let html):
             return [.raw(html.utf8.map { .init(bitPattern: $0) })]
+
         case .softBreak:
             return rendering.break.soft.render()
+
         case .lineBreak:
             return rendering.break.line.render()
+
         case .extension(let node):
             return render(extension: node)
         }
@@ -208,8 +217,10 @@ extension Markdown.Rendering.Converter {
         switch configuration.directives.handler(handled) {
         case .rendered(let view):
             return Markdown.Rendering.capture { view }
+
         case .suppress:
             return []
+
         case .useDefault:
             return childActions
         }
@@ -254,5 +265,15 @@ extension Markdown.Rendering.Converter {
             }
         }
         return result
+    }
+}
+
+extension Markdown.Rendering.Converter {
+    mutating func render(extension node: any CommonMark.Block.Extension) -> Actions {
+        []
+    }
+
+    mutating func render(extension node: any CommonMark.Inline.Extension) -> Actions {
+        []
     }
 }

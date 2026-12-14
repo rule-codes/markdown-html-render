@@ -1,9 +1,9 @@
 import Apple
 import Apple_DocC
-public import CommonMark
 import CSS_HTML_Layout_Render
 import CSS_HTML_Rendering
 import CSS_Theming
+public import CommonMark
 @_spi(DynamicHTML) public import HTML_Render
 import Layout
 import Renderer

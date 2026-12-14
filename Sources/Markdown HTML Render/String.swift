@@ -18,16 +18,20 @@ extension String {
         switch block {
         case .paragraph(let content):
             return stripping(content)
+
         case .heading(let heading):
             return stripping(heading.content)
+
         case .list(let list):
             var text = ""
             for item in list.items {
                 text += String(stripping: item.blocks)
             }
             return text
+
         case .quote(let blocks):
             return String(stripping: blocks)
+
         case .thematicBreak, .code, .html, .extension:
             return ""
         }
