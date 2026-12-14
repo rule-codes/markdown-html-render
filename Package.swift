@@ -17,6 +17,7 @@ let package = Package(
 
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
         .package(url: "https://github.com/rule-codes/apple-docc", branch: "main"),
         .package(url: "https://github.com/rule-codes/commonmark", branch: "main"),
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
@@ -39,6 +40,7 @@ let package = Package(
                 .product(name: "CSS Theming", package: "css"),
                 .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
                 .product(name: "Layout", package: "layout"),
+                .product(name: "Apple", package: "apple"),
                 .product(name: "Apple DocC", package: "apple-docc"),
                 .product(name: "CommonMark", package: "commonmark"),
                 .product(name: "Ownership", package: "ownership"),
